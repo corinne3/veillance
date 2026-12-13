@@ -1,0 +1,17 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datasets (downloaded locally, not tracked in git)
+data/
+
+# Local calibration, agent tooling & review captures
+calib_lying.jsonl
+.impeccable/
+.agent/
+.agents/
+
+# Local project handoff memory (do not push to GitHub)
+memory.md

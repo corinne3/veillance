@@ -1,0 +1,4027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veillance | Prévention des Chutes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232D6A5B'/><circle cx='16' cy='16' r='6' fill='%23F4F2EC'/></svg>" />
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("/static/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url("/static/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --ground: #F4F2EC;
+      --panel: #FAF8F4;
+      --stage: #EAE6DC;
+      --stage-dusk: #DED8CB;
+      --hairline: #DDD8CE;
+      --hairline-strong: #C9C2B5;
+      --ink: #1C242B;
+      --ink-2: #46515C;
+      --ink-muted: #64707C;
+      --shell: #1C242B;
+      --shell-ink: #F4F2EC;
+      --shell-muted: #B6C0CA;
+      --bezel: #161B20;
+      --bezel-rim: #2B343D;
+      --sage: #2D6A5B;
+      --sage-hover: #225347;
+      --sage-soft: #E6F0EC;
+      --sage-border: #B8D5CA;
+      --amber: #B45309;
+      --amber-soft: #FFF7ED;
+      --amber-border: #F2BE86;
+      --crimson: #B91C1C;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #F2A8A8;
+      --plum: #6D28D9;
+      --plum-soft: #F5F3FF;
+      --plum-border: #C4B5FD;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(45, 106, 91, 0.22); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+    html, body { height: 100%; }
+    body {
+      font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--ground);
+      color: var(--ink);
+      caret-color: var(--sage);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--ground); }
+    ::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 99px; }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .icon { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* TOP SHELL HEADER */
+    .app-header {
+      height: 56px;
+      background: var(--shell);
+      color: var(--shell-ink);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ADE80;
+    }
+    .live-dot.warn { background: #F59E0B; }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--shell-muted);
+    }
+    .header-bed {
+      color: var(--shell-ink);
+      font-weight: 600;
+    }
+    .header-privacy {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #A7F3D0;
+      margin-right: 4px;
+    }
+    .lang-pill {
+      display: inline-flex;
+      background: #232C34;
+      border: 1px solid #36424D;
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-pill button {
+      border: none;
+      background: transparent;
+      color: #B6C0CA;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-pill button.active {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* BUTTONS */
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .btn:hover { background: var(--stage); border-color: var(--ink-muted); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--sage-hover); border-color: var(--sage-hover); }
+    .btn-quiet {
+      background: transparent;
+      border-color: var(--hairline-strong);
+      color: var(--ink-2);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .btn-danger {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson);
+    }
+    .btn-danger:hover { background: #FEE2E2; border-color: var(--crimson); }
+    .btn-dark {
+      background: #232C34;
+      border-color: #36424D;
+      color: #E2E8F0;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-dark:hover { background: #2D3842; border-color: #64748B; }
+    .btn-dark.active { background: var(--sage); border-color: var(--sage); color: #FFFFFF; }
+    .btn-dark.muted { color: #94A3B8; }
+
+    /* MAIN 2-COLUMN CLINICAL WORKSPACE */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.88fr);
+      min-height: 0;
+    }
+    @media (max-height: 760px) and (min-width: 1021px) {
+      .app-header { height: 50px; }
+      .col-room { padding: 14px 20px; gap: 10px; }
+      .col-station { padding: 14px 20px; gap: 12px; }
+      .room-stage { min-height: 250px; }
+      .device-unit { padding: 11px 16px; gap: 8px; }
+      .device-body { min-height: 58px; }
+      .device-copy h2 { font-size: 18px; }
+      .app-footer { height: 30px; }
+    }
+    @media (max-width: 1020px) {
+      html, body { height: auto; }
+      .workspace { grid-template-columns: 1fr; flex: none; }
+      .col-room { border-right: none; border-bottom: 1px solid var(--hairline); padding: 16px; }
+      .col-station { padding: 16px; }
+      .room-stage { height: 280px; min-height: 280px; flex: none; }
+      .header-privacy { display: none; }
+    }
+    @media (max-width: 640px) {
+      .app-header { padding: 0 10px; gap: 8px; }
+      .brand { font-size: 13px; gap: 6px; white-space: nowrap; }
+      .header-meta { gap: 6px; }
+      .header-bed { display: none; }
+      .lang-pill button { padding: 4px 6px; font-size: 11.5px; }
+      #audioMuteBtn { padding: 6px 7px; }
+      #openSimBtn { padding: 6px 10px; font-size: 12px; gap: 5px; }
+      .stage-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .stage-status { padding: 5px 9px; font-size: 12px; }
+      .device-body { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .device-side { text-align: left; }
+    }
+
+    /* LEFT COLUMN: ROOM + BEDSIDE PHYSICAL SCREEN */
+    .col-room {
+      padding: 20px 26px 18px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .zone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .zone-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    h2.zone-heading {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .flag-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .flag-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--stage);
+      color: var(--ink-2);
+      border: 1px solid var(--hairline-strong);
+    }
+    .flag-tag.deaf { background: var(--plum-soft); color: var(--plum); border-color: var(--plum-border); }
+    .flag-tag.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .flag-tag.safe { background: var(--sage-soft); color: var(--sage); border-color: var(--sage-border); }
+
+    /* 3D ARCHITECTURAL STAGE */
+    .room-stage {
+      position: relative;
+      flex: 1;
+      min-height: 310px;
+      background: var(--stage);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: background 350ms var(--ease);
+    }
+    .room-stage.is-dusk { background: var(--stage-dusk); }
+
+    .stage-badges-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .stage-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--shell);
+      color: var(--shell-ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stage-status .conf { color: var(--shell-muted); font-weight: 500; }
+    .stage-status.state-BED_EDGE { background: var(--amber); color: #FFFFFF; }
+    .stage-status.state-BED_EDGE .conf { color: #FDE68A; }
+    .stage-status.state-FALL { background: var(--crimson); color: #FFFFFF; }
+    .stage-status.state-FALL .conf { color: #FECACA; }
+    .stage-status.state-LYING { background: var(--sage); color: #FFFFFF; }
+    .stage-status.state-LYING .conf { color: #D1FAE5; }
+
+    .stage-hendrich {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(28, 36, 43, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .stage-hendrich .h2-val { color: #FFFFFF; font-weight: 800; }
+    .stage-hendrich.h2-mod {
+      background: rgba(180, 83, 9, 0.90);
+      border-color: rgba(253, 230, 138, 0.35);
+      color: #FEF3C7;
+    }
+    .stage-hendrich.h2-high {
+      background: rgba(185, 28, 28, 0.92);
+      border-color: rgba(254, 202, 202, 0.40);
+      color: #FEE2E2;
+    }
+
+    .cam-reset-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(28, 36, 43, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 150ms var(--ease);
+    }
+    .cam-reset-btn:hover { background: var(--shell); color: #FFFFFF; }
+
+    .kin-chip {
+      position: absolute;
+      top: 52px;
+      right: 14px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 2;
+    }
+    .kin-chip.show { display: inline-flex; align-items: center; gap: 5px; }
+
+    .stage-foot {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-2);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .stage-foot span {
+      background: rgba(244, 242, 236, 0.88);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+    }
+
+    /* CONTEXTUAL STEP-BY-STEP DEMO BAR (SHOWN ONLY WHILE A DEMO IS ACTIVE) */
+    .demo-bar {
+      display: none;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .demo-bar.show { display: flex; }
+    .demo-progress-track {
+      height: 3px;
+      background: var(--stage);
+      width: 100%;
+    }
+    .demo-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      transition: width 160ms linear;
+    }
+    .demo-bar-inner {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-step-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+    .step-dot.paused { background: var(--amber); }
+    .step-dot.done { background: var(--ink-muted); }
+    .demo-step-text { min-width: 0; }
+    .demo-step-text strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-step-text span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: block;
+    }
+    .demo-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .demo-controls .btn { padding: 6px 11px; font-size: 12.5px; }
+    .demo-controls .btn-icon { padding: 6px 8px; }
+
+    /* RECESSED PHYSICAL BEDSIDE DEVICE SCREEN */
+    .device-unit {
+      background: var(--bezel);
+      color: #F4F2EC;
+      border: 3px solid var(--bezel-rim);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: background 250ms var(--ease), border-color 250ms var(--ease);
+    }
+    .device-unit.mode-PATIENT_MESSAGE { border-color: #D97706; }
+    .device-unit.mode-DEAF_ALERT { background: #2E1065; border-color: #C084FC; }
+    .device-unit.mode-FALL_TRIAGE { background: #450A0A; border-color: #F87171; }
+    .device-unit.mode-CARE_PAUSED { background: #102A23; border-color: #34D399; }
+    .device-unit.mode-MAINTENANCE { background: #2E1065; border-color: #A78BFA; }
+
+    .device-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    .device-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #B6C0CA;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-bar { display: flex; gap: 6px; }
+    .device-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .device-copy h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .device-unit.mode-DIM_CLOCK .device-copy h2 { color: #94A3B8; font-weight: 700; }
+    .device-copy p {
+      font-size: 14px;
+      color: #D5DDE5;
+      max-width: 58ch;
+    }
+    .device-unit.mode-DIM_CLOCK .device-copy p { color: #7F8C99; }
+    .device-side {
+      text-align: right;
+      font-size: 12px;
+      color: #94A3B8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .device-side .audio-flag { color: #FDE68A; font-weight: 600; }
+    .device-unit.mode-DEAF_ALERT .device-side .audio-flag { color: #F5D0FE; }
+
+    .nurse-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 70px;
+      justify-content: center;
+    }
+    .nurse-panel.show { display: flex; }
+    .nurse-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .nurse-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* RIGHT COLUMN: NURSING STATION */
+    .col-station {
+      background: var(--panel);
+      padding: 20px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+    .health-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .health-pill.alert { background: var(--plum-soft); color: var(--plum); border-color: var(--plum-border); }
+
+    /* ACTIVE CLINICAL DECISION SURFACE */
+    .decision-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 200ms var(--ease), border-color 200ms var(--ease);
+    }
+    .decision-box.lvl-PRE_ALERT_ORANGE { background: var(--amber-soft); border-color: var(--amber-border); }
+    .decision-box.lvl-CRITICAL_RED { background: var(--crimson-soft); border-color: var(--crimson-border); }
+    .decision-box.lvl-MAINTENANCE { background: var(--plum-soft); border-color: var(--plum-border); }
+
+    .decision-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .decision-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .decision-box p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      max-width: 62ch;
+    }
+
+    /* SEMANTIC COLOR PILLS */
+    .lvl-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      flex-shrink: 0;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+    .lvl-badge.CRITICAL_RED { background: var(--crimson-soft); color: var(--crimson); border-color: var(--crimson-border); }
+    .lvl-badge.PRE_ALERT_ORANGE { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .lvl-badge.MAINTENANCE { background: var(--plum-soft); color: var(--plum); border-color: var(--plum-border); }
+    .lvl-badge.NONE { background: rgba(45, 106, 91, 0.12); color: var(--sage); border-color: var(--sage-border); }
+
+    /* 3 TABULAR HAIRLINE METRICS */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .metric-cell {
+      padding: 11px 10px 11px 0;
+      border-right: 1px solid var(--hairline);
+    }
+    .metric-cell:not(:first-child) { padding-left: 14px; }
+    .metric-cell:last-child { border-right: none; }
+    .metric-k { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .metric-v { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+
+    /* VISUAL VIBRATING NURSE POCKET PAGER (BOÎTIER VIBRANT IDE) */
+    .pager-strip {
+      border-radius: var(--radius-md);
+      background: var(--ground);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .pager-strip.ring-PRE_ALERT_ORANGE {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+    .pager-strip.ring-CRITICAL_RED {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+    }
+    .pager-strip.ring-MAINTENANCE {
+      border-color: var(--plum-border);
+      background: var(--plum-soft);
+    }
+    .pager-strip.is-ack {
+      border-color: var(--sage-border);
+      background: var(--sage-soft);
+    }
+    .pager-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+    .pager-device-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .vib-waves {
+      width: 12px;
+      height: 36px;
+      color: var(--ink-muted);
+      opacity: 0;
+      transition: opacity 150ms var(--ease);
+    }
+    .pager-strip.is-vibrating .vib-waves {
+      opacity: 1;
+      animation: vibWavePulse 420ms ease-in-out infinite;
+    }
+    .pager-strip.ring-PRE_ALERT_ORANGE .vib-waves { color: var(--amber); }
+    .pager-strip.ring-CRITICAL_RED .vib-waves { color: var(--crimson); }
+    .pager-strip.ring-MAINTENANCE .vib-waves { color: var(--plum); }
+    .pager-strip.is-test-buzz .vib-waves { color: var(--sage); }
+
+    @keyframes vibWavePulse {
+      0%, 100% { opacity: 0.28; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .pager-hw {
+      position: relative;
+      width: 78px;
+      height: 50px;
+      border-radius: 10px;
+      background: linear-gradient(165deg, #252F39 0%, #141A20 100%);
+      border: 1.5px solid #394654;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 6px rgba(28,36,43,0.18);
+      padding: 5px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: center center;
+    }
+    /* Pocket clip rim & side button nub */
+    .pager-hw::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 22px;
+      right: 22px;
+      height: 3px;
+      border-radius: 2px 2px 0 0;
+      background: #475569;
+    }
+    .pager-hw::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 16px;
+      width: 3px;
+      height: 14px;
+      border-radius: 0 2px 2px 0;
+      background: #64748B;
+    }
+    .pager-strip.is-vibrating .pager-hw {
+      animation: hwVibrate 190ms linear infinite;
+    }
+    @keyframes hwVibrate {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      20%  { transform: translate(-1.8px, -0.7px) rotate(-1.6deg); }
+      40%  { transform: translate(1.8px, 0.7px) rotate(1.6deg); }
+      60%  { transform: translate(-1.5px, 0.6px) rotate(-1.2deg); }
+      80%  { transform: translate(1.5px, -0.6px) rotate(1.2deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .pager-hw-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1px;
+    }
+    .pager-hw-brand {
+      font-size: 6.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      text-transform: uppercase;
+    }
+    .pager-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #334155;
+      flex-shrink: 0;
+    }
+    .pager-strip.ring-PRE_ALERT_ORANGE .pager-led { background: #FBBF24; box-shadow: 0 0 6px #FBBF24; animation: stepPulse 0.9s ease-in-out infinite; }
+    .pager-strip.ring-CRITICAL_RED .pager-led { background: #F87171; box-shadow: 0 0 7px #EF4444; animation: stepPulse 0.55s ease-in-out infinite; }
+    .pager-strip.ring-MAINTENANCE .pager-led { background: #C4B5FD; box-shadow: 0 0 6px #A78BFA; animation: stepPulse 1.0s ease-in-out infinite; }
+    .pager-strip.is-ack .pager-led, .pager-strip.is-test-buzz .pager-led { background: #34D399; box-shadow: 0 0 5px #34D399; }
+
+    .pager-oled {
+      background: #0B0F13;
+      border: 1px solid #26313D;
+      border-radius: 4px;
+      padding: 2px 4px;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .pager-oled-room {
+      font-size: 9px;
+      font-weight: 800;
+      color: #CBD5E1;
+      letter-spacing: 0.04em;
+    }
+    .pager-oled-st {
+      font-size: 8px;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 0.05em;
+    }
+    .pager-strip.ring-PRE_ALERT_ORANGE .pager-oled-st { color: #FBBF24; }
+    .pager-strip.ring-CRITICAL_RED .pager-oled-st { color: #F87171; }
+    .pager-strip.ring-MAINTENANCE .pager-oled-st { color: #C4B5FD; }
+    .pager-strip.is-ack .pager-oled-st, .pager-strip.is-test-buzz .pager-oled-st { color: #34D399; }
+
+    .pager-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .pager-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pager-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pager-strip:not([class*="ring-"]):not(.is-ack):not(.is-test-buzz) .pager-msg { color: var(--ink-2); font-weight: 600; }
+    .pager-mode-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .pager-mode-pill {
+      appearance: none;
+      border: 1px solid var(--hairline-strong);
+      background: var(--panel);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .pager-mode-pill:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .pager-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pager-state {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      display: none;
+    }
+    .pager-strip.is-ack .pager-state { display: inline-flex; }
+    .pager-ack {
+      appearance: none;
+      border: 1px solid var(--shell);
+      background: var(--shell);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: none;
+    }
+    .pager-ack:hover { filter: brightness(1.12); }
+    @media (prefers-reduced-motion: reduce) {
+      .pager-strip.is-vibrating .pager-hw, .pager-strip.is-vibrating .vib-waves, .pager-led { animation: none !important; }
+    }
+
+    /* CONTEXTUAL VOICE TRIAGE PANEL (ONLY SHOWN WHEN MIC IS OPEN) */
+    .triage-strip {
+      display: none;
+      border: 1px solid var(--crimson-border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      background: var(--crimson-soft);
+      flex-direction: column;
+      gap: 9px;
+    }
+    .triage-strip.show { display: flex; }
+    .triage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+    .triage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .triage-note { font-size: 12px; color: var(--ink-2); }
+    .triage-note:empty { display: none; }
+
+    /* SIMPLIFIED COLOR-CODED ALERT LOG */
+    .feed-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      min-height: 30px;
+    }
+    .feed-head h3 { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .feed-list {
+      flex: 1;
+      overflow-y: auto;
+      border-top: 1px solid var(--hairline);
+    }
+    .feed-empty {
+      padding: 18px 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .feed-row {
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feed-row-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sev-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--sage);
+    }
+    .sev-dot.CRITICAL_RED { background: var(--crimson); }
+    .sev-dot.PRE_ALERT_ORANGE { background: var(--amber); }
+    .sev-dot.MAINTENANCE { background: var(--plum); }
+    .feed-row-main strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+    .feed-row-main p {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+    .feed-row.is-ack { opacity: 0.65; }
+    .feed-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ack-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+    }
+    .drawer-shortcuts {
+      font-size: 12px;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* QUIET EDGE FOOTER */
+    .app-footer {
+      height: 36px;
+      background: var(--stage);
+      border-top: 1px solid var(--hairline);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    @media (max-width: 780px) { .app-footer { display: none; } }
+
+    /* CLEAN GUIDED DEMO DRAWER */
+    dialog.sim-drawer {
+      margin: 0 0 0 auto;
+      width: min(465px, 100vw);
+      height: 100vh;
+      max-height: 100vh;
+      border: none;
+      border-left: 1px solid var(--hairline-strong);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: -12px 0 32px rgba(28, 36, 43, 0.16);
+    }
+    dialog.sim-drawer::backdrop {
+      background: rgba(28, 36, 43, 0.36);
+    }
+    .drawer-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .drawer-head {
+      padding: 16px 20px;
+      background: var(--shell);
+      color: var(--shell-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 { font-size: 15px; font-weight: 700; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer-intro {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--stage);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+    }
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+    .mode-switch button.active {
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(28, 36, 43, 0.08);
+    }
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .demo-item {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--ground);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    .demo-item:hover {
+      background: var(--stage);
+      border-color: var(--sage);
+    }
+    .demo-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .demo-item-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    /* VOICE SELECTOR SECTION */
+    .voice-box {
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .voice-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .voice-box-head h3 { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .voice-box-meta { font-size: 12px; color: var(--sage); font-weight: 600; }
+
+    details.drawer-fold {
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+    }
+    details.drawer-fold summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.drawer-fold summary::-webkit-details-marker { display: none; }
+    .fold-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .drawer-body select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .patient-summary {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: var(--ground);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .field-row input[type="range"] { flex: 1; accent-color: var(--sage); }
+
+    .prob-list { display: flex; flex-direction: column; gap: 7px; }
+    .prob-item { display: grid; grid-template-columns: 82px 1fr 40px; align-items: center; gap: 8px; font-size: 12px; }
+    .prob-track { height: 6px; background: var(--stage); border-radius: 99px; overflow: hidden; }
+    .prob-bar { height: 100%; background: var(--sage); width: 0%; transition: width 120ms linear; }
+    #heightChart { width: 100%; height: 68px; display: block; background: var(--ground); border: 1px solid var(--hairline); border-radius: var(--radius-sm); }
+
+    /* HEADER VIEW NAVIGATION TABS */
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+    .nav-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+    .nav-tabs button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+    .nav-tabs button:hover { color: #FFFFFF; }
+    .nav-tabs button.active {
+      background: var(--ground);
+      color: var(--ink);
+    }
+
+    /* NURSE DEVICE CONFIGURATION TAB */
+    .config-view {
+      flex: 1;
+      display: none;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: 0;
+      background: var(--ground);
+    }
+    .config-view.show { display: grid; }
+    .cfg-sidebar {
+      background: var(--ground);
+      border-right: 1px solid var(--hairline);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+      max-height: calc(100vh - 92px);
+    }
+    .cfg-sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cfg-sidebar-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .cfg-search {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .cfg-search:focus { outline: 2px solid var(--sage); outline-offset: -1px; }
+    .cfg-patient-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .cfg-patient-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .cfg-patient-item:hover { border-color: var(--hairline-strong); }
+    .cfg-patient-item.active {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .cfg-pi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cfg-pi-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cfg-custom-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sage);
+      background: rgba(45, 106, 91, 0.14);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    .cfg-main {
+      background: var(--panel);
+      padding: 22px 28px 24px;
+      overflow-y: auto;
+      max-height: calc(100vh - 92px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .cfg-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .cfg-header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .cfg-header-sub {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+    .cfg-record {
+      background: var(--ground);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+    .cfg-rec-item strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .cfg-rec-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .cfg-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cfg-section h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .policy-card {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      background: var(--ground);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .policy-card:hover { border-color: var(--ink-muted); }
+    .policy-card.active {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+      box-shadow: inset 0 0 0 1px var(--sage);
+    }
+    .policy-card.active.is-strict {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: inset 0 0 0 1px var(--amber);
+    }
+    .policy-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .policy-card p {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+    .flag-toggle-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flag-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline-strong);
+      background: var(--ground);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .flag-toggle .ft-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hairline-strong);
+    }
+    .flag-toggle.on {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 700;
+    }
+    .flag-toggle.on .ft-dot { background: var(--sage); }
+    .flag-toggle.on.is-deaf {
+      background: var(--plum-soft);
+      border-color: var(--plum);
+      color: var(--plum);
+    }
+    .flag-toggle.on.is-deaf .ft-dot { background: var(--plum); }
+    .cfg-params-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cfg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cfg-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .cfg-field select {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .cfg-footer-bar {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cfg-live-summary {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .cfg-live-summary strong { color: var(--ink); }
+    .cfg-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cfg-saved-toast {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sage);
+      opacity: 0;
+      transition: opacity 180ms var(--ease);
+    }
+    .cfg-saved-toast.show { opacity: 1; }
+    .h2-box {
+      background: var(--ground);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .h2-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .h2-head h3 { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .h2-sub { font-size: 12px; color: var(--ink-muted); }
+    .h2-gug-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+    }
+    .h2-gug-row label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .h2-gug-row select {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      min-width: 260px;
+    }
+    @media (max-width: 1020px) {
+      .config-view.show { grid-template-columns: 1fr; }
+      .cfg-sidebar { max-height: 240px; border-right: none; border-bottom: 1px solid var(--hairline); }
+      .cfg-main { max-height: none; }
+      .cfg-record { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cfg-params-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .policy-grid, .cfg-record, .cfg-params-grid { grid-template-columns: 1fr; }
+      .nav-tabs button { padding: 4px 8px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand">
+        <span class="live-dot" id="wsDot"></span>
+        <span>Veillance</span>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Navigation">
+        <button id="navLiveBtn" class="active" type="button" role="tab" aria-selected="true" onclick="setActiveTab('live')">Suivi en direct</button>
+        <button id="navConfigBtn" type="button" role="tab" aria-selected="false" onclick="setActiveTab('config')">Configuration boîtier</button>
+      </nav>
+    </div>
+    <div class="header-meta">
+      <span class="header-bed num" id="hdrBed">Chambre 17 · Hendrich II 4/16</span>
+      <span class="header-privacy">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="hdrPrivacyText">0 pixel · Audio : <strong class="num" id="audioBytes">0 O</strong></span>
+      </span>
+      <div class="lang-pill" role="group" aria-label="Langue interface">
+        <button id="uiLangFr" class="active" type="button" onclick="setUiLang('fr')">FR</button>
+        <button id="uiLangEn" type="button" onclick="setUiLang('en')">EN</button>
+      </div>
+      <button class="btn btn-dark" id="audioMuteBtn" type="button" onclick="toggleAudioEnabled()" title="Activer / couper la voix du boîtier">
+        <svg class="icon" id="audioIconOn" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg class="icon" id="audioIconOff" style="display:none;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button class="btn btn-primary" id="openSimBtn" type="button" onclick="openDrawer()">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="openSimLabel">Démonstrations</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="liveView">
+    <!-- LEFT: 3D HOSPITAL ROOM & PHYSICAL BEDSIDE SCREEN -->
+    <section class="col-room">
+      <div class="zone-bar">
+        <h1 class="zone-heading" id="roomHeading">Chambre 17</h1>
+        <div class="flag-list" id="flagsWrap"></div>
+      </div>
+
+      <div class="room-stage is-dusk" id="roomStage">
+        <div id="room3dMount" style="width:100%;height:100%;"></div>
+        <div class="stage-badges-left">
+          <div class="stage-status state-EMPTY" id="stateBadge">
+            <span id="stateText">EN VEILLE</span>
+            <span class="conf num" id="stateConf"></span>
+          </div>
+          <div class="stage-hendrich num" id="stageHendrichBadge">
+            <span>Hendrich II</span>
+            <span class="h2-val" id="stageHendrichVal">4 / 16</span>
+          </div>
+        </div>
+        <button class="cam-reset-btn" type="button" onclick="resetCameraView()" id="camResetBtn" title="Recentrer la caméra (ou double-clic)">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span id="camResetLabel">Recentrer</span>
+        </button>
+        <div class="kin-chip" id="kinBadge">Redressement brusque</div>
+        <div class="stage-foot">
+          <span id="scenarioTag">Glisser pour tourner · Molette pour zoomer</span>
+          <span class="num" id="envTag">Nuit · 3 lux · LED éteinte</span>
+        </div>
+      </div>
+
+      <!-- STEP-BY-STEP PRESENTER BAR (HIDDEN AT REST) -->
+      <div class="demo-bar" id="demoBar" aria-live="polite">
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" id="demoProgress"></div>
+        </div>
+        <div class="demo-bar-inner">
+          <div class="demo-step-info">
+            <span class="step-dot paused" id="stepDot"></span>
+            <div class="demo-step-text">
+              <strong id="stepTitle">Étape 1 · Situation initiale</strong>
+              <span id="stepSub">En pause · cliquez sur « Étape suivante » ou appuyez sur Espace</span>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <button class="btn btn-primary" id="stepNextBtn" type="button" onclick="onStepNextOrReplay()" title="Étape suivante (Espace ou flèche droite)">
+              <span id="stepNextLabel">Étape suivante</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="btn btn-quiet" id="playPauseBtn" type="button" onclick="onTogglePlayPause()">Continu</button>
+            <button class="btn btn-quiet btn-icon" id="exitDemoBtn" type="button" onclick="resetAll()" title="Quitter la démonstration" aria-label="Quitter la démonstration">
+              <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="device-unit mode-DIM_CLOCK" id="deviceUnit">
+        <div class="device-top">
+          <span class="device-label">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            <span id="deviceTitle">Écran du boîtier mural</span>
+          </span>
+          <div class="tab-bar" role="tablist">
+            <button class="btn btn-dark active" id="tabPatient" role="tab" aria-selected="true" type="button" onclick="setScreenTab('patient')">Vue Patient</button>
+            <button class="btn btn-dark" id="tabNurse" role="tab" aria-selected="false" type="button" onclick="setScreenTab('nurse')">Mode Soignant</button>
+          </div>
+        </div>
+
+        <div class="device-body" id="patientScreenView">
+          <div class="device-copy" id="deviceCopy" dir="ltr">
+            <h2 id="scrHeadline">02:14 · NUIT</h2>
+            <p id="scrMsg">Surveillance sans caméra · 0 octet audio conservé</p>
+          </div>
+          <div class="device-side">
+            <span class="num" id="scrBright">Luminosité : 8 %</span>
+            <span class="audio-flag" id="scrAudio">Voix : Lise (FR) · Veille</span>
+          </div>
+        </div>
+
+        <div class="nurse-panel" id="nurseScreenView">
+          <div class="nurse-row">
+            <span class="num" id="nsBed">Chambre 17 · Hendrich II 4/16</span>
+            <span class="num" id="nsSensors">Radar actif · Inclinaison 0.0°</span>
+          </div>
+          <div class="nurse-btns">
+            <button class="btn btn-primary" id="careToggleBtn" type="button" onclick="toggleCarePause()">Pause soins (10 min)</button>
+            <button class="btn btn-dark" id="tiltBtn" type="button" onclick="simulateTilt()">Tester choc boîtier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: NURSING STATION -->
+    <section class="col-station">
+      <div class="zone-bar">
+        <h2 class="zone-heading" id="stationHeading">Poste Infirmier · Aile Gauche</h2>
+        <span class="health-pill num" id="hbBadge">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span id="hbText">Capteur actif · 0.0°</span>
+        </span>
+      </div>
+
+      <div class="decision-box lvl-NONE" id="decisionBox">
+        <div class="decision-head">
+          <h2 id="decisionTitle">Veille calme</h2>
+          <span class="lvl-badge NONE" id="decisionLevelBadge">Normal</span>
+        </div>
+        <p id="decisionReason">Aucune anomalie détectée. Cliquez sur « Démonstrations » pour lancer un scénario clinique.</p>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-k" id="kPresence">Présence</div>
+          <div class="metric-v num" id="kpiPresence">Patient seul</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k" id="kMic">Micro local</div>
+          <div class="metric-v num" id="kpiMic">Éteint · 0 O</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k" id="kScore">Hendrich II</div>
+          <div class="metric-v num" id="kpiScore">4 / 16</div>
+        </div>
+      </div>
+
+      <!-- VISUAL VIBRATING NURSE POCKET PAGER -->
+      <div class="pager-strip" id="pagerStrip" role="status" aria-live="polite">
+        <div class="pager-left">
+          <div class="pager-device-wrap" aria-hidden="true">
+            <svg class="vib-waves" viewBox="0 0 12 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M10 10 C6.5 14, 6.5 22, 10 26"/>
+              <path d="M6 6 C1.5 12, 1.5 24, 6 30"/>
+            </svg>
+            <div class="pager-hw" id="pagerHw">
+              <div class="pager-hw-top">
+                <span class="pager-hw-brand">VEIL·BLE</span>
+                <span class="pager-led" id="pagerLed"></span>
+              </div>
+              <div class="pager-oled num">
+                <div class="pager-oled-room" id="pagerOledRoom">CH. 17</div>
+                <div class="pager-oled-st" id="pagerOledSt">VEILLE</div>
+              </div>
+            </div>
+            <svg class="vib-waves" viewBox="0 0 12 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M2 10 C5.5 14, 5.5 22, 2 26"/>
+              <path d="M6 6 C10.5 12, 10.5 24, 6 30"/>
+            </svg>
+          </div>
+          <div class="pager-copy">
+            <div class="pager-label">
+              <span id="pagerTitle">Boîtier vibrant · Poche IDE</span>
+            </div>
+            <div class="pager-msg num" id="pagerMsg">En veille · Vibreur prêt</div>
+            <div class="pager-mode-row">
+              <button class="pager-mode-pill" id="pagerModeBtn" type="button" onclick="togglePagerVibeMode()">Vibreur + Bip</button>
+            </div>
+          </div>
+        </div>
+        <div class="pager-right">
+          <span class="pager-state" id="pagerState">✓ Pris en charge</span>
+          <button class="btn btn-quiet" id="pagerTestBtn" style="padding:5px 10px;font-size:12px;" type="button" onclick="testPagerVibration()">Tester</button>
+          <button class="pager-ack" id="pagerAckBtn" type="button" onclick="ackAlert()">Acquitter</button>
+        </div>
+      </div>
+
+      <!-- ONLY DISPLAYED WHEN A FALL / DISTRESS VOICE TRIAGE WINDOW IS OPEN -->
+      <div class="triage-strip" id="triageStrip">
+        <div class="triage-top">
+          <span id="triageHeading">Triage vocal en cours (0 octet conservé)</span>
+          <span class="num" id="triageState">15 s</span>
+        </div>
+        <div class="triage-actions">
+          <button class="btn btn-quiet" id="triageHipBtn" type="button" onclick="sendTriage(true, uiLang==='en' ? 'right hip' : 'hanche droite', 'HIGH')">« Mal hanche droite »</button>
+          <button class="btn btn-quiet" id="triageOkBtn" type="button" onclick="sendTriage(true, null, 'MEDIUM')">« Ça va, j'ai glissé »</button>
+          <button class="btn btn-danger" id="triageNoneBtn" style="padding:6px 11px;font-size:12px;" type="button" onclick="sendTriage(false, null, 'CRITICAL')">Aucune réponse</button>
+          <button class="btn btn-quiet" id="triageSpeakBtn" type="button" onclick="startLiveMicTriage()">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span id="triageSpeakLbl">Parler</span>
+          </button>
+        </div>
+        <div class="triage-note" id="micTranscript"></div>
+      </div>
+
+      <div class="feed-wrap">
+        <div class="feed-head">
+          <h3 id="feedTitle">Journal des alertes (<span class="num" id="kpiAlerts">0</span>)</h3>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="btn btn-quiet" id="reportBtn" type="button" onclick="openClinicalReport()" title="Ouvrir le rapport clinique A4 / PDF (HAS · C.D.A.R. · Hendrich II)">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span id="reportBtnLbl">Rapport PDF</span>
+            </button>
+            <button class="btn btn-quiet" id="ackBtn" type="button" style="display:none;" onclick="ackAlert()">Acquitter</button>
+          </div>
+        </div>
+        <div class="feed-list" id="alertsList">
+          <div class="feed-empty" id="feedEmpty">Aucune alerte. La chambre est calme.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NURSE DEVICE PERSONALIZATION DASHBOARD TAB (BASED ON 30-PATIENT DATASET) -->
+  <section class="config-view" id="configView" aria-label="Configuration boîtier infirmier">
+    <aside class="cfg-sidebar">
+      <div class="cfg-sidebar-head">
+        <h2 id="cfgListTitle">30 patients (Dataset)</h2>
+        <span class="num" style="font-size:12px;color:var(--ink-muted);" id="cfgCountLbl">30 lits</span>
+      </div>
+      <input type="search" class="cfg-search" id="cfgSearch" placeholder="Rechercher chambre, traitement..." oninput="renderConfigPatientList()" />
+      <div class="cfg-patient-list" id="cfgPatientList"></div>
+    </aside>
+
+    <div class="cfg-main">
+      <div class="cfg-header">
+        <div>
+          <h1 id="cfgPatientTitle">Chambre 17 · P017</h1>
+          <div class="cfg-header-sub" id="cfgPatientMeta">Chargement du dossier...</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="cfg-custom-pill" id="cfgCustomBadge" style="display:none;padding:4px 10px;font-size:12px;">Personnalisé</span>
+          <span class="lvl-badge NONE num" id="cfgRiskBadge">Hendrich II · 4 / 16</span>
+        </div>
+      </div>
+
+      <div class="cfg-record" id="cfgRecordGrid"></div>
+
+      <div class="h2-box">
+        <div class="h2-head">
+          <div>
+            <h3 id="cfgH2Title">Score clinique Hendrich II (0–16 · haut risque ≥ 5)</h3>
+            <div class="h2-sub" id="cfgH2Sub">6 critères pré-remplis depuis le dataset · Sexe masculin (+1) et Dépression (+2) à compléter par l'infirmière.</div>
+          </div>
+          <span class="lvl-badge NONE num" id="cfgH2LiveBadge">4 / 16</span>
+        </div>
+        <div class="flag-toggle-grid" id="cfgH2Grid"></div>
+        <div class="h2-gug-row">
+          <label for="cfgH2Gug" id="cfgH2GugLbl">Test Get-Up-and-Go (mobilité au lever)</label>
+          <select id="cfgH2Gug" onchange="onH2GugChange()">
+            <option value="0">0 pt — Se lève seul sans perte d'équilibre</option>
+            <option value="1">+1 pt — Pousse avec les bras, réussit en 1 essai (canne)</option>
+            <option value="3">+3 pts — Plusieurs essais / déambulateur / béquilles</option>
+            <option value="4">+4 pts — Impossible sans aide humaine</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cfg-section">
+        <h3 id="cfgPolicyTitle">1. Politique de lever (règle radar en chambre)</h3>
+        <div class="policy-grid" id="cfgPolicyGrid"></div>
+      </div>
+
+      <div class="cfg-section">
+        <h3 id="cfgFlagsTitle">2. Facteurs cliniques actifs (pré-remplis depuis le dataset)</h3>
+        <div class="flag-toggle-grid" id="cfgFlagGrid"></div>
+      </div>
+
+      <div class="cfg-section">
+        <h3 id="cfgParamsTitle">3. Paramètres du boîtier &amp; bipeur infirmier</h3>
+        <div class="cfg-params-grid">
+          <div class="cfg-field">
+            <label for="cfgMobilityAid" id="cfgMobLbl">Aide à la marche</label>
+            <select id="cfgMobilityAid" onchange="updateConfigPreview()">
+              <option value="">Aucune</option>
+              <option value="deambulateur">Déambulateur</option>
+              <option value="aide_humaine">Aide humaine</option>
+              <option value="bequilles">Béquilles</option>
+              <option value="canne">Canne</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label for="cfgDwell" id="cfgDwellLbl">Délai avant alerte</label>
+            <select id="cfgDwell" onchange="updateConfigPreview()">
+              <option value="0.75">Rapide (0,8 s)</option>
+              <option value="1.2">Standard (1,2 s)</option>
+              <option value="2.2">Tolérant (2,2 s)</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label for="cfgSchedule" id="cfgSchedLbl">Plage de surveillance</label>
+            <select id="cfgSchedule" onchange="updateConfigPreview()">
+              <option value="night">Nuit uniquement (&lt; 10 lux)</option>
+              <option value="24h">24h/24 (jour &amp; nuit)</option>
+            </select>
+          </div>
+          <div class="cfg-field">
+            <label for="cfgPagerMode" id="cfgPagerLbl">Bipeur infirmier DECT</label>
+            <select id="cfgPagerMode" onchange="updateConfigPreview()">
+              <option value="on">Actif sur alerte</option>
+              <option value="off">Silencieux (journal seul)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg-footer-bar">
+        <div class="cfg-live-summary" id="cfgLiveSummary">Règle active : —</div>
+        <div class="cfg-actions">
+          <span class="cfg-saved-toast" id="cfgSavedToast">✓ Enregistré en RAM</span>
+          <button class="btn btn-quiet" id="cfgResetBtn" type="button" onclick="resetPatientConfig()">Réinitialiser (dataset)</button>
+          <button class="btn btn-quiet" id="cfgTestSitBtn" type="button" onclick="saveAndTestSitUp()">Tester le redressement en direct</button>
+          <button class="btn btn-primary" id="cfgSaveBtn" type="button" onclick="savePatientConfig(false)">Enregistrer &amp; appliquer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span id="modelMeta">100 % Edge · Raspberry Pi · Modèle TinyML entraîné sur radar 60 GHz réel · Sans Cloud</span>
+    <span id="wsStatus">Capteur Edge connecté</span>
+  </footer>
+
+  <!-- CLEAN GUIDED DEMO DRAWER -->
+  <dialog class="sim-drawer" id="simDrawer">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Démonstrations</h2>
+        <button class="btn btn-dark" id="drawerCloseBtn" type="button" onclick="closeDrawer()">Fermer</button>
+      </div>
+      <div class="drawer-body">
+        <div class="mode-switch" role="group" aria-label="Mode de lecture">
+          <button id="modeStepBtn" class="active" type="button" onclick="setDemoMode(true)">Pas à pas (recommandé)</button>
+          <button id="modeContBtn" type="button" onclick="setDemoMode(false)">Continu lent</button>
+        </div>
+        <p class="drawer-intro" id="drawerModeHint">La démonstration marque une pause à chaque moment clé (lever, alerte, chute) pour vous laisser expliquer les détails.</p>
+
+        <div class="demo-list" id="demoList"></div>
+
+        <button class="btn btn-quiet" id="resetRoomBtn" type="button" onclick="resetAll()">Arrêter et réinitialiser la chambre</button>
+
+        <!-- HUMAN MULTILINGUAL VOICE SELECTOR (100% OFFLINE ELEVENLABS CLIPS) -->
+        <div class="voice-box">
+          <div class="voice-box-head">
+            <h3 id="voiceBoxTitle">Voix humaines du boîtier</h3>
+            <span class="voice-box-meta" id="voiceBoxBadge">100 % hors-ligne · Fade-in</span>
+          </div>
+          <div class="drawer-grid">
+            <select id="audioLangSelect" onchange="onAudioVoiceChange()" aria-label="Langue audio">
+              <option value="fr" selected>Français</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="ar">العربية (Arabe)</option>
+            </select>
+            <select id="voiceGenderSelect" onchange="onAudioVoiceChange()" aria-label="Voix femme ou homme">
+              <option value="female" selected>Femme · Lise</option>
+              <option value="male">Homme · Aymeric</option>
+            </select>
+          </div>
+          <button class="btn btn-quiet" id="previewVoiceBtn" type="button" onclick="previewCurrentVoice()">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span id="previewVoiceLbl">Écouter un extrait vocal</span>
+          </button>
+        </div>
+
+        <details class="drawer-fold">
+          <summary>
+            <span id="foldPatientsTitle">Autres scénarios &amp; 30 patients</span>
+            <span class="fold-hint" style="font-size:12px;color:var(--ink-muted);">Afficher ▾</span>
+          </summary>
+          <div class="fold-body">
+            <div class="drawer-grid">
+              <button class="btn btn-quiet" id="scAutoBtn" type="button" onclick="runPreset('P004','09_prolonged_agitation',0.8,40.0)">Patient autonome (0 alerte)</button>
+              <button class="btn btn-quiet" id="scTurnBtn" type="button" onclick="playScenarioAndClose('01_restless_turning', 0.8)">Retournement normal</button>
+              <button class="btn btn-quiet" id="scTiExitBtn" type="button" onclick="playScenarioAndClose('06_real_ti60ghz_bed_exit', 0.8)">Vrai radar · Lever du lit</button>
+              <button class="btn btn-danger" id="scFall15Btn" style="padding:6px 10px;font-size:12px;" type="button" onclick="playScenarioAndClose('04_fall_no_response', 0.8)">Chute · 15 s silence</button>
+            </div>
+
+            <select id="patientSelect" onchange="onSelectPatient()"></select>
+            <div class="patient-summary" id="patientSummary">Chargement des 30 patients...</div>
+
+            <div class="field-row">
+              <span id="luxFieldLbl">Luminosité pièce</span>
+              <input type="range" id="luxSlider" min="0" max="80" step="0.5" value="3.2" oninput="onLuxChange(this.value)" />
+              <strong class="num" id="luxVal" style="width:66px;text-align:right;">3.2 lux</strong>
+            </div>
+
+            <div class="field-row">
+              <span id="civFieldLbl">Civilité (RAM)</span>
+              <select id="civSelect" style="width:60%;" onchange="onSelectPatient()">
+                <option value="" selected>Neutre (RGPD)</option>
+                <option value="M">Monsieur</option>
+                <option value="F">Madame</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <details class="drawer-fold">
+          <summary>
+            <span id="foldTelemetryTitle">Télémétrie IA (TinyML)</span>
+            <span class="fold-hint" style="font-size:12px;color:var(--ink-muted);">Afficher ▾</span>
+          </summary>
+          <div class="fold-body">
+            <div class="prob-list">
+              <div class="prob-item"><span id="pl-LYING">COUCHÉ</span><div class="prob-track"><div class="prob-bar" id="b-LYING"></div></div><span class="num" id="p-LYING">0%</span></div>
+              <div class="prob-item"><span id="pl-SITTING_IN_BED">ASSIS</span><div class="prob-track"><div class="prob-bar" id="b-SITTING_IN_BED"></div></div><span class="num" id="p-SITTING_IN_BED">0%</span></div>
+              <div class="prob-item"><span id="pl-BED_EDGE">BORD LIT</span><div class="prob-track"><div class="prob-bar" id="b-BED_EDGE"></div></div><span class="num" id="p-BED_EDGE">0%</span></div>
+              <div class="prob-item"><span id="pl-STANDING">DEBOUT</span><div class="prob-track"><div class="prob-bar" id="b-STANDING"></div></div><span class="num" id="p-STANDING">0%</span></div>
+              <div class="prob-item"><span id="pl-FALL">CHUTE</span><div class="prob-track"><div class="prob-bar" id="b-FALL" style="background:var(--crimson);"></div></div><span class="num" id="p-FALL">0%</span></div>
+            </div>
+            <canvas id="heightChart"></canvas>
+          </div>
+        </details>
+
+        <div class="drawer-shortcuts" id="drawerShortcuts">Raccourcis : Espace / → étape · B vue soignant · M muet · Double-clic recentrer 3D</div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/vendor/three.min.js"></script>
+  <script src="/static/room3d.js"></script>
+  <script>
+    const hCanvas = document.getElementById("heightChart");
+    const hCtx = hCanvas.getContext("2d");
+    const simDrawer = document.getElementById("simDrawer");
+    const room3d = new window.HospitalRoom3D(document.getElementById("room3dMount"));
+
+    function resetCameraView() { room3d.setCameraPreset("default"); }
+
+    simDrawer.addEventListener("click", (e) => {
+      if (e.target === simDrawer) simDrawer.close();
+    });
+    function openDrawer() { simDrawer.showModal(); }
+    function closeDrawer() { simDrawer.close(); }
+
+    /* =========================================================================
+       COMPLETE FR / EN INTERNATIONALIZATION + VOICE CATALOG
+       ========================================================================= */
+    const VOICE_NAMES = {
+      fr: { female: "Lise", male: "Aymeric" },
+      en: { female: "Melanie", male: "Jerry" },
+      es: { female: "Daniela", male: "Fernando" },
+      ar: { female: "Leen", male: "Mohsen" },
+    };
+
+    const DEMO_CARDS = [
+      {
+        pid: "P017", scenario: "08_fast_sit_up_ortho", lux: 2.4, badgeClass: "PRE_ALERT_ORANGE",
+        title: { fr: "1. Lever brusque · Risque de vertige", en: "1. Rapid sit-up · Dizziness risk" },
+        badge: { fr: "Pré-alerte", en: "Pre-alert" },
+        desc:  { fr: "Chambre 17 (nuit) : consigne vocale de ralentissement et éclairage ambre avant le lever.",
+                 en: "Room 17 (night): calm slow-down voice cue and amber floor LED before standing." },
+      },
+      {
+        pid: "P024", scenario: "03_nocturnal_pre_exit", lux: 2.0, badgeClass: "MAINTENANCE",
+        title: { fr: "2. Patient sourd · Écran haute visibilité", en: "2. Deaf patient · High-contrast screen" },
+        badge: { fr: "Mode Sourd", en: "Deaf Mode" },
+        desc:  { fr: "Chambre 24 (nuit) : audio coupé automatiquement, message géant sur le boîtier et alerte poste.",
+                 en: "Room 24 (night): audio automatically muted, giant bedside visual alert and nurse notice." },
+      },
+      {
+        pid: "P017", scenario: "07_real_ti60ghz_fall", lux: 2.5, badgeClass: "CRITICAL_RED",
+        title: { fr: "3. Chute réelle · Vrai capteur 60 GHz", en: "3. Real fall · Real 60 GHz radar" },
+        badge: { fr: "Critique", en: "Critical" },
+        desc:  { fr: "Enregistrement réel TI IWR6843 : chute confirmée et ouverture du triage vocal 15 s.",
+                 en: "Real TI IWR6843 recording: confirmed fall and 15s local voice triage window." },
+      },
+      {
+        pid: "P012", scenario: "09_prolonged_agitation", lux: 2.0, badgeClass: "PRE_ALERT_ORANGE",
+        title: { fr: "4. Agitation nocturne · Diabète insuline", en: "4. Nocturnal agitation · Insulin diabetes" },
+        badge: { fr: "Pré-alerte", en: "Pre-alert" },
+        desc:  { fr: "Chambre 12 (nuit) : agitation inhabituelle au lit, vérification vocale de malaise et pré-alerte.",
+                 en: "Room 12 (night): unusual in-bed agitation, vocal distress check and nurse pre-alert." },
+      },
+      {
+        pid: "P017", scenario: "02_caregiver_visit", lux: 18.0, badgeClass: "NONE",
+        title: { fr: "5. Visite d'un soignant · 0 fausse alarme", en: "5. Caregiver visit · 0 false alarms" },
+        badge: { fr: "Silence", en: "Silent" },
+        desc:  { fr: "2 personnes détectées par le radar : les alertes de lever sont automatiquement inhibées.",
+                 en: "2 people tracked by radar: pre-exit alerts are automatically inhibited." },
+      },
+      {
+        pid: "P017", scenario: "05_sensor_impact_tilt", lux: 18.0, badgeClass: "MAINTENANCE",
+        title: { fr: "6. Choc sur le boîtier · Auto-diagnostic", en: "6. Unit impact · Self-diagnostics" },
+        badge: { fr: "Maintenance", en: "Maintenance" },
+        desc:  { fr: "Inclinaison de 14,5° détectée par l'accéléromètre : alerte maintenance instantanée.",
+                 en: "14.5° tilt detected by onboard accelerometer: instant maintenance alert." },
+      },
+    ];
+
+    const I18N = {
+      fr: {
+        pageTitle: "Veillance | Prévention des Chutes",
+        roomWord: "Chambre",
+        riskWord: "Risque",
+        demos: "Démonstrations",
+        close: "Fermer",
+        recenter: "Recentrer",
+        recenterTip: "Recentrer la caméra (ou double-clic)",
+        orbitHint: "Glisser pour tourner · Molette pour zoomer",
+        wallScreen: "Écran du boîtier mural",
+        patientView: "Vue Patient",
+        nurseView: "Mode Soignant",
+        nursingStation: "Poste Infirmier",
+        sensorOnline: "Capteur actif",
+        maintenance: "Maintenance",
+        calmStandby: "Veille calme",
+        calmIntro: "Aucune anomalie détectée. Cliquez sur « Démonstrations » pour lancer un scénario clinique.",
+        presenceK: "Présence",
+        micK: "Micro local",
+        scoreK: "Hendrich II",
+        patientAlone: "Patient seul",
+        caregiverHere: "Soignant présent",
+        carePaused: "Pause soins",
+        roomEmpty: "Chambre vide",
+        micOff: "Éteint · 0 O",
+        micListen: (s) => `Écoute · ${s} s`,
+        triageHeading: "Triage vocal en cours (0 octet conservé)",
+        triageRemaining: (s) => `${s} s restantes`,
+        triageHip: "« Mal hanche droite »",
+        triageOk: "« Ça va, j'ai glissé »",
+        triageNone: "Aucune réponse",
+        triageSpeak: "Parler",
+        alertsTitle: "Journal des alertes",
+        ack: "Acquitter",
+        noAlerts: "Aucune alerte. La chambre est calme.",
+        pagerTitle: "Boîtier vibrant · Poche IDE",
+        pagerIdle: "En veille · Vibreur prêt",
+        pagerSilent: "Silencieux",
+        pagerRinging: "Vibration active",
+        pagerUrgent: "URGENCE",
+        pagerAcked: "Pris en charge",
+        pagerOkBtn: "Acquitter",
+        pagerTestBtn: "Tester",
+        pagerVibeOnly: "Vibreur seul (discret)",
+        pagerVibeBeep: "Vibreur + Bip",
+        pauseCare: "Pause soins (10 min)",
+        resumeCare: "Reprendre la veille",
+        testTilt: "Tester choc boîtier",
+        resetTilt: "Recalibrer boîtier (0°)",
+        ackDone: "Acquitté",
+        shortcuts: "Raccourcis : Espace / → étape · B vue soignant · M muet · Double-clic recentrer 3D",
+        sectors: { "Aile Gauche": "Aile Gauche", "Aile Droite": "Aile Droite", "Secteur Général": "Secteur Général" },
+        radarTilt: (d) => `Radar actif · Inclinaison ${d}°`,
+        bright: (p) => `Luminosité : ${p} %`,
+        audioMutedDeaf: "Audio : Coupé (silencieux)",
+        audioPlaying: (name, lang) => `Voix : ${name} (${lang.toUpperCase()}) · Active`,
+        audioIdle: (name, lang, on) => on ? `Voix : ${name} (${lang.toUpperCase()}) · Veille` : "Audio : Muet (PC)",
+        night: "Nuit",
+        day: "Jour",
+        stepWord: "Étape",
+        stepPausedSub: "En pause · cliquez sur « Étape suivante » ou appuyez sur Espace",
+        stepNext: "Étape suivante",
+        replay: "Rejouer",
+        contBtn: "Continu",
+        pauseBtn: "Pause",
+        doneTitle: "Terminé",
+        doneSub: "Cliquez sur « Rejouer » ou choisissez un autre scénario.",
+        transitioning: "Transition en cours",
+        transitionSub: "Pause automatique au prochain moment clé...",
+        slowPlay: "Lecture lente",
+        slowSub: "Cliquez sur « Pause » pour vous arrêter sur un détail",
+        modeStep: "Pas à pas (recommandé)",
+        modeCont: "Continu lent",
+        hintStep: "La démonstration marque une pause à chaque moment clé (lever, alerte, chute) pour vous laisser expliquer les détails.",
+        hintCont: "Lecture continue ralentie (0,55×) avec possibilité de mettre en pause à tout moment.",
+        resetRoom: "Arrêter et réinitialiser la chambre",
+        voiceBoxTitle: "Voix humaines du boîtier",
+        voiceBoxBadge: "100 % hors-ligne · Fade-in",
+        femaleWord: "Femme",
+        maleWord: "Homme",
+        previewVoice: "Écouter un extrait vocal",
+        foldPatients: "Autres scénarios & 30 patients",
+        foldTelemetry: "Télémétrie IA (TinyML)",
+        showWord: "Afficher ▾",
+        scAuto: "Patient autonome (0 alerte)",
+        scTurn: "Retournement normal",
+        scTiExit: "Vrai radar · Lever du lit",
+        scFall15: "Chute · 15 s silence",
+        luxField: "Luminosité pièce",
+        civField: "Civilité (RAM)",
+        civNeutral: "Neutre (RGPD)",
+        civM: "Monsieur",
+        civF: "Madame",
+        wsOn: "Capteur Edge connecté",
+        wsOff: "Reconnexion...",
+        bytesUnit: "O",
+        privacyPrefix: "0 pixel · Audio : ",
+        states: { EMPTY: "EN VEILLE", LYING: "COUCHÉ AU LIT", SITTING_IN_BED: "ASSIS AU LIT", BED_EDGE: "BORD DU LIT", STANDING: "DEBOUT", FALL: "CHUTE DÉTECTÉE" },
+        shortStates: { LYING: "COUCHÉ", SITTING_IN_BED: "ASSIS", BED_EDGE: "BORD LIT", STANDING: "DEBOUT", FALL: "CHUTE" },
+        leds: { OFF: "LED éteinte", SOFT_AMBER: "LED ambre", SOFT_WHITE: "LED douce", ALERT_RED: "LED rouge", VISUAL_PULSE: "Flash visuel" },
+        kins: { FAST_SIT_UP: "Redressement brusque", AGITATION: "Agitation prolongée" },
+        levels: { NONE: "Normal", PRE_ALERT_ORANGE: "Pré-alerte", CRITICAL_RED: "Critique", MAINTENANCE: "Maintenance" },
+        decisions: {
+          SILENT_NO_ACTION: "Veille calme",
+          LED_GUIDANCE_ONLY: "Éclairage de guidage au sol",
+          VISUAL_ONLY_DEAF: "Alerte visuelle haute visibilité",
+          VOICE_REORIENT_CALM: "Réorientation nocturne calme",
+          VOICE_ORTHO_SLOW: "Frein vocal · Risque de vertige",
+          VOICE_SEDATIVE_WAIT: "Frein vocal · Traitement sédatif",
+          VOICE_URGENCY_TOILET: "Frein vocal · Assistance toilettes",
+          VOICE_MOBILITY_AID: "Frein vocal · Aide à la marche",
+          VOICE_CHECK_DISTRESS: "Vérification vocale · Triage 15 s",
+          MAINTENANCE: "Maintenance boîtier requise",
+        },
+        events: {
+          fall_confirmed: "Chute détectée",
+          fall_unresponsive: "Chute sans réponse",
+          sit_up_strict_alert: "Redressement interdit (alitement strict)",
+          pre_exit_alert: "Tentative de lever",
+          fast_sit_up_alert: "Redressement brusque",
+          bed_exit_unassisted: "Lever sans assistance",
+          distress_agitation_alert: "Agitation anormale",
+          sensor_maintenance_alert: "Boîtier déplacé",
+        },
+        scenarios: {
+          "01_restless_turning": "Retournement normal au lit",
+          "02_caregiver_visit": "Visite d'un soignant",
+          "03_nocturnal_pre_exit": "Tentative de lever nocturne",
+          "04_fall_no_response": "Chute · 15 s sans réponse",
+          "05_sensor_impact_tilt": "Choc sur le boîtier mural",
+          "06_real_ti60ghz_bed_exit": "Vrai radar 60 GHz · Lever du lit",
+          "07_real_ti60ghz_fall": "Vrai radar 60 GHz · Chute réelle",
+          "08_fast_sit_up_ortho": "Lever brusque · Risque de vertige",
+          "09_prolonged_agitation": "Agitation nocturne prolongée",
+        },
+        flags: {
+          deaf: "Surdité · Écran seul",
+          cognitive: "Cognitif",
+          ortho: "Vertige lever",
+          sedative: "Sédatif",
+          diuretic: "Diurétique",
+          insulin: "Insuline",
+          visual: "Vision réduite",
+          autonomous: "Autonome",
+          aids: { deambulateur: "Déambulateur", aide_humaine: "Aide humaine", bequilles: "Béquilles", canne: "Canne" },
+        },
+      },
+      en: {
+        pageTitle: "Veillance | Fall Prevention",
+        roomWord: "Room",
+        riskWord: "Risk",
+        demos: "Demos",
+        close: "Close",
+        recenter: "Recenter",
+        recenterTip: "Recenter camera (or double-click)",
+        orbitHint: "Drag to orbit · Scroll to zoom",
+        wallScreen: "Wall Unit Screen",
+        patientView: "Patient View",
+        nurseView: "Nurse Mode",
+        nursingStation: "Nursing Station",
+        sensorOnline: "Sensor online",
+        maintenance: "Maintenance",
+        calmStandby: "Calm standby",
+        calmIntro: "All clear. Click \"Demos\" to run a step-by-step clinical scenario.",
+        presenceK: "Presence",
+        micK: "Local mic",
+        scoreK: "Hendrich II",
+        patientAlone: "Patient alone",
+        caregiverHere: "Caregiver present",
+        carePaused: "Care paused",
+        roomEmpty: "Room empty",
+        micOff: "Off · 0 B",
+        micListen: (s) => `Listening · ${s} s`,
+        triageHeading: "Voice triage active (0 bytes retained)",
+        triageRemaining: (s) => `${s} s left`,
+        triageHip: "\"Right hip hurts\"",
+        triageOk: "\"I'm okay, I slipped\"",
+        triageNone: "No response",
+        triageSpeak: "Speak",
+        alertsTitle: "Alert Log",
+        ack: "Acknowledge",
+        noAlerts: "No alerts. The room is calm.",
+        pagerTitle: "Vibrating Pager · RN Pocket",
+        pagerIdle: "Standby · Haptic ready",
+        pagerSilent: "Silent",
+        pagerRinging: "Vibrating",
+        pagerUrgent: "URGENT",
+        pagerAcked: "Acknowledged",
+        pagerOkBtn: "Silence",
+        pagerTestBtn: "Test",
+        pagerVibeOnly: "Vibrate only (discreet)",
+        pagerVibeBeep: "Vibrate + Beep",
+        pauseCare: "Pause care (10 min)",
+        resumeCare: "Resume monitoring",
+        testTilt: "Test unit impact",
+        resetTilt: "Recalibrate unit (0°)",
+        ackDone: "Ack",
+        shortcuts: "Shortcuts: Space / → next step · B nurse view · M mute · Double-click recenter 3D",
+        sectors: { "Aile Gauche": "West Wing", "Aile Droite": "East Wing", "Secteur Général": "General Ward" },
+        radarTilt: (d) => `Radar active · Tilt ${d}°`,
+        bright: (p) => `Brightness: ${p}%`,
+        audioMutedDeaf: "Audio: Muted (silent)",
+        audioPlaying: (name, lang) => `Voice: ${name} (${lang.toUpperCase()}) · Speaking`,
+        audioIdle: (name, lang, on) => on ? `Voice: ${name} (${lang.toUpperCase()}) · Ready` : "Audio: Muted (PC)",
+        night: "Night",
+        day: "Day",
+        stepWord: "Step",
+        stepPausedSub: "Paused · click \"Next step\" or press Space",
+        stepNext: "Next step",
+        replay: "Replay",
+        contBtn: "Auto",
+        pauseBtn: "Pause",
+        doneTitle: "Completed",
+        doneSub: "Click \"Replay\" or pick another scenario.",
+        transitioning: "Advancing",
+        transitionSub: "Auto-pausing at the next clinical milestone...",
+        slowPlay: "Slow playback",
+        slowSub: "Click \"Pause\" anytime to inspect details",
+        modeStep: "Step-by-step (recommended)",
+        modeCont: "Slow continuous",
+        hintStep: "Automatically pauses at every clinical milestone (sit-up, alert, fall) so you can explain details.",
+        hintCont: "Slow continuous playback (0.55×) with manual pause anytime.",
+        resetRoom: "Stop and reset room",
+        voiceBoxTitle: "Bedside human voices",
+        voiceBoxBadge: "100% offline · Fade-in",
+        femaleWord: "Female",
+        maleWord: "Male",
+        previewVoice: "Play voice sample",
+        foldPatients: "More scenarios & 30 patients",
+        foldTelemetry: "AI Telemetry (TinyML)",
+        showWord: "Show ▾",
+        scAuto: "Autonomous patient (0 alerts)",
+        scTurn: "Normal turning in bed",
+        scTiExit: "Real radar · Bed exit",
+        scFall15: "Fall · 15s no response",
+        luxField: "Room brightness",
+        civField: "Civility (RAM)",
+        civNeutral: "Neutral (GDPR)",
+        civM: "Sir",
+        civF: "Madam",
+        wsOn: "Edge sensor connected",
+        wsOff: "Reconnecting...",
+        bytesUnit: "B",
+        privacyPrefix: "0 pixels · Audio: ",
+        states: { EMPTY: "STANDBY", LYING: "LYING IN BED", SITTING_IN_BED: "SITTING IN BED", BED_EDGE: "BED EDGE", STANDING: "STANDING", FALL: "FALL DETECTED" },
+        shortStates: { LYING: "LYING", SITTING_IN_BED: "SITTING", BED_EDGE: "BED EDGE", STANDING: "STANDING", FALL: "FALL" },
+        leds: { OFF: "LED off", SOFT_AMBER: "Amber LED", SOFT_WHITE: "Soft LED", ALERT_RED: "Red LED", VISUAL_PULSE: "Visual flash" },
+        kins: { FAST_SIT_UP: "Rapid sit-up", AGITATION: "Prolonged agitation" },
+        levels: { NONE: "Normal", PRE_ALERT_ORANGE: "Pre-alert", CRITICAL_RED: "Critical", MAINTENANCE: "Maintenance" },
+        decisions: {
+          SILENT_NO_ACTION: "Calm standby",
+          LED_GUIDANCE_ONLY: "Floor guidance lighting",
+          VISUAL_ONLY_DEAF: "High-contrast visual alert",
+          VOICE_REORIENT_CALM: "Calm nocturnal reorientation",
+          VOICE_ORTHO_SLOW: "Vocal brake · Dizziness risk",
+          VOICE_SEDATIVE_WAIT: "Vocal brake · Sedative medication",
+          VOICE_URGENCY_TOILET: "Vocal brake · Bathroom assistance",
+          VOICE_MOBILITY_AID: "Vocal brake · Mobility aid required",
+          VOICE_CHECK_DISTRESS: "Vocal distress check · 15s triage",
+          MAINTENANCE: "Sensor unit maintenance required",
+        },
+        events: {
+          fall_confirmed: "Fall detected",
+          fall_unresponsive: "Unresponsive fall",
+          sit_up_strict_alert: "Restricted sit-up (strict bed rest)",
+          pre_exit_alert: "Bed exit attempt",
+          fast_sit_up_alert: "Rapid sit-up",
+          bed_exit_unassisted: "Unassisted bed exit",
+          distress_agitation_alert: "Abnormal agitation",
+          sensor_maintenance_alert: "Unit displaced",
+        },
+        scenarios: {
+          "01_restless_turning": "Normal turning in bed",
+          "02_caregiver_visit": "Caregiver visit",
+          "03_nocturnal_pre_exit": "Nocturnal bed exit attempt",
+          "04_fall_no_response": "Fall · 15s no response",
+          "05_sensor_impact_tilt": "Wall unit physical impact",
+          "06_real_ti60ghz_bed_exit": "Real 60 GHz radar · Bed exit",
+          "07_real_ti60ghz_fall": "Real 60 GHz radar · Real fall",
+          "08_fast_sit_up_ortho": "Rapid sit-up · Dizziness risk",
+          "09_prolonged_agitation": "Prolonged nocturnal agitation",
+        },
+        flags: {
+          deaf: "Deaf · Screen only",
+          cognitive: "Cognitive",
+          ortho: "Dizziness risk",
+          sedative: "Sedative",
+          diuretic: "Diuretic",
+          insulin: "Insulin",
+          visual: "Low vision",
+          autonomous: "Autonomous",
+          aids: { deambulateur: "Walker", aide_humaine: "Staff aid", bequilles: "Crutches", canne: "Cane" },
+        },
+      },
+    };
+
+    const SPOKEN_VOICE_IDS = new Set([
+      "VOICE_REORIENT_CALM",
+      "VOICE_ORTHO_SLOW",
+      "VOICE_SEDATIVE_WAIT",
+      "VOICE_URGENCY_TOILET",
+      "VOICE_MOBILITY_AID",
+      "VOICE_CHECK_DISTRESS",
+    ]);
+
+    let uiLang = "fr";
+    let audioLang = "fr";
+    let voiceGender = "female";
+    let audioEnabled = true;
+
+    let allPatients = [];
+    let activePatient = null;
+    let lastHealth = null;
+    let lastEvents = [];
+    let lastPlayback = null;
+    let lastFrameOrch = null;
+    let lastScenarioName = null;
+    let heightHistory = [];
+    let lastPlayedKey = "";
+    const SCREEN_COPY = {
+      fr: {
+        DIM_CLOCK: ["02:14 · NUIT", "Surveillance sans caméra · 0 octet audio conservé"],
+        DIM_DAY: ["VEILLE ACTIVE", "Surveillance sans caméra · 0 octet audio conservé"],
+        CARE_PAUSED: ["PAUSE SOINS", "Alertes pré-lever inhibées automatiquement"],
+        CAREGIVER: ["SOIGNANT PRÉSENT", "Alertes pré-lever inhibées automatiquement"],
+        MAINTENANCE: ["MAINTENANCE CAPTEUR", "Boîtier déplacé ou heurté : vérification requise"],
+        VISUAL_ONLY_DEAF: ["RESTEZ AU LIT — AIDE EN ROUTE", "Il fait nuit. Restez assis ou allongé, l'infirmière arrive immédiatement."],
+        LED_GUIDANCE_ONLY: ["ÉCLAIRAGE DE GUIDAGE ACTIF", "Lumière douce au sol activée pour votre sécurité."],
+        VOICE_REORIENT_CALM: ["VOUS ÊTES À L'HÔPITAL — NUIT", "Vous êtes à l'hôpital, il fait nuit. Restez au lit, une soignante arrive."],
+        VOICE_ORTHO_SLOW: ["DOUCEMENT — RESTEZ ASSIS", "Ne vous levez pas brusquement (risque de vertige). Restez assis, l'infirmière arrive."],
+        VOICE_SEDATIVE_WAIT: ["ATTENDEZ DE L'AIDE", "Traitement sédatif actif. Restez allongé, une soignante arrive."],
+        VOICE_URGENCY_TOILET: ["L'INFIRMIÈRE ARRIVE TOUT DE SUITE", "Ne vous levez pas seul pour les toilettes. L'infirmière arrive immédiatement."],
+        VOICE_MOBILITY_AID: ["ATTENDEZ VOTRE AIDE À LA MARCHE", "Attendez votre aide à la marche ou l'équipe soignante avant de vous lever."],
+        VOICE_CHECK_DISTRESS: ["M'ENTENDEZ-VOUS ? AVEZ-VOUS MAL ?", "M'entendez-vous ? Parlez calmement : secours alertés (0 octet conservé)."],
+      },
+      en: {
+        DIM_CLOCK: ["02:14 · NIGHT", "Lens-free monitoring · 0 B audio retained"],
+        DIM_DAY: ["ACTIVE STANDBY", "Lens-free monitoring · 0 B audio retained"],
+        CARE_PAUSED: ["CARE IN PROGRESS", "Pre-exit alerts automatically inhibited"],
+        CAREGIVER: ["CAREGIVER PRESENT", "Pre-exit alerts automatically inhibited"],
+        MAINTENANCE: ["SENSOR MAINTENANCE", "Wall unit displaced or tilted: alignment check required"],
+        VISUAL_ONLY_DEAF: ["STAY IN BED — NURSE ON THE WAY", "It is nighttime. Please stay seated or lying down, a nurse is coming right away."],
+        LED_GUIDANCE_ONLY: ["FLOOR GUIDANCE LIGHT ON", "Soft floor lighting turned on for your safety."],
+        VOICE_REORIENT_CALM: ["YOU ARE AT THE HOSPITAL — NIGHT", "You are at the hospital, it is nighttime. Stay in bed, help is coming."],
+        VOICE_ORTHO_SLOW: ["SLOWLY — STAY SEATED", "Do not stand up suddenly (dizziness risk). Stay seated, a nurse is coming."],
+        VOICE_SEDATIVE_WAIT: ["PLEASE STAY LYING DOWN", "Medication may cause dizziness. Stay lying down, help is on the way."],
+        VOICE_URGENCY_TOILET: ["NURSE COMING RIGHT AWAY", "Do not walk to the bathroom alone. A nurse is coming right away."],
+        VOICE_MOBILITY_AID: ["WAIT FOR YOUR MOBILITY AID", "Please wait for your mobility aid or staff assistance before standing."],
+        VOICE_CHECK_DISTRESS: ["CAN YOU HEAR ME? ARE YOU IN PAIN?", "Can you hear me? Speak calmly — team alerted (0 bytes retained)."],
+      },
+      es: {
+        DIM_CLOCK: ["02:14 · NOCHE", "Vigilancia sin cámara · 0 bytes de audio guardados"],
+        DIM_DAY: ["VIGILANCIA ACTIVA", "Vigilancia sin cámara · 0 bytes de audio guardados"],
+        CARE_PAUSED: ["CUIDADOS EN CURSO", "Alertas inhibidas automáticamente"],
+        CAREGIVER: ["PERSONAL PRESENTE", "Alertas inhibidas automáticamente"],
+        MAINTENANCE: ["MANTENIMIENTO SENSOR", "Unidad desplazada: revisión necesaria"],
+        VISUAL_ONLY_DEAF: ["QUÉDESE EN LA CAMA — AYUDA EN CAMINO", "Es de noche. Quédese sentado o acostado, la enfermera llega enseguida."],
+        LED_GUIDANCE_ONLY: ["LUZ GUÍA ACTIVADA", "Iluminación suave en el suelo activada para su seguridad."],
+        VOICE_REORIENT_CALM: ["ESTÁ EN EL HOSPITAL — NOCHE", "Está en el hospital, es de noche. Quédese en la cama, la enfermera viene."],
+        VOICE_ORTHO_SLOW: ["DESPACIO — QUÉDESE SENTADO", "No se levante de golpe (riesgo de mareo). Quédese sentado, la enfermera llega."],
+        VOICE_SEDATIVE_WAIT: ["QUÉDESE ACOSTADO", "Tratamiento sedante activo. Quédese acostado, la enfermera llega."],
+        VOICE_URGENCY_TOILET: ["LA ENFERMERA LLEGA ENSEGUIDA", "No vaya solo al baño. La enfermera ya está en camino."],
+        VOICE_MOBILITY_AID: ["ESPERE SU APOYO PARA CAMINAR", "Espere su andador o al equipo antes de levantarse."],
+        VOICE_CHECK_DISTRESS: ["¿ME ESCUCHA? ¿SIENTE DOLOR?", "¿Me escucha? Hable con calma — equipo avisado (0 bytes guardados)."],
+      },
+      ar: {
+        DIM_CLOCK: ["02:14 · ليل", "مراقبة بدون كاميرا · 0 بايت صوت محفوظ"],
+        DIM_DAY: ["مراقبة نشطة", "مراقبة بدون كاميرا · 0 بايت صوت محفوظ"],
+        CARE_PAUSED: ["رعاية جارية", "تم إيقاف التنبيهات تلقائياً"],
+        CAREGIVER: ["وجود ممرض في الغرفة", "تم إيقاف التنبيهات تلقائياً"],
+        MAINTENANCE: ["صيانة المستشعر", "تحرّك الجهاز من مكانه: يلزم فحص التثبيت"],
+        VISUAL_ONLY_DEAF: ["ابقَ في السرير — المساعدة في الطريق", "الوقت ليل. ابقَ جالساً أو مستلقياً، الممرضة قادمة فوراً."],
+        LED_GUIDANCE_ONLY: ["إضاءة الإرشاد مفعّلة", "تم تشغيل إضاءة أرضية هادئة لسلامتك."],
+        VOICE_REORIENT_CALM: ["أنت في المستشفى — ليل", "أنت في المستشفى، الوقت ليل. ابقَ في السرير، الممرضة في الطريق."],
+        VOICE_ORTHO_SLOW: ["تمهّل — ابقَ جالساً", "لا تنهض فجأة (خطر الدوار). ابقَ جالساً، الممرضة قادمة."],
+        VOICE_SEDATIVE_WAIT: ["ابقَ مستلقياً — المساعدة قادمة", "تم تناول دواء مهدئ. ابقَ مستلقياً، الفريق الطبي قادم."],
+        VOICE_URGENCY_TOILET: ["الممرضة قادمة فوراً", "لا تذهب إلى الحمام وحدك. الممرضة في الطريق فوراً."],
+        VOICE_MOBILITY_AID: ["انتظر وسيلة المساعدة", "انتظر وسيلة المشي أو الفريق الطبي قبل النهوض."],
+        VOICE_CHECK_DISTRESS: ["هل تسمعني؟ هل تشعر بألم؟", "هل تسمعني؟ تحدّث بهدوء — تم إبلاغ الفريق (0 بايت محفوظ)."],
+      },
+    };
+
+    let currentLedState = "OFF";
+    let currentLux = 3.2;
+    let isCarePaused = false;
+    let isBoxTilted = false;
+    let demoStepMode = true;
+    let demoActive = false;
+    let demoCompleted = false;
+    let demoPaused = false;
+    let lastDemoRun = null;
+
+    /* =========================================================================
+       100% OFFLINE ELEVENLABS HUMAN VOICE ENGINE (WITH GENTLE 700ms FADE-IN)
+       ========================================================================= */
+    let activeAudioEl = null;
+    let fadeRaf = null;
+
+    function stopHumanAudio() {
+      if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
+        activeAudioEl = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function playHumanVoice(voiceId, fallbackText = "", forceReplay = false) {
+      if (!audioEnabled || !SPOKEN_VOICE_IDS.has(voiceId)) return;
+      const playKey = `${audioLang}/${voiceGender}/${voiceId}`;
+      if (!forceReplay && playKey === lastPlayedKey) return;
+      lastPlayedKey = playKey;
+
+      stopHumanAudio();
+      const url = `/static/audio/${audioLang}/${voiceGender}/${voiceId}.mp3`;
+      const audio = new Audio(url);
+      audio.volume = 0.0;
+      activeAudioEl = audio;
+
+      const startTime = performance.now();
+      const fadeMs = 700;
+      const targetVol = 0.92;
+
+      const stepFade = (now) => {
+        if (activeAudioEl !== audio) return;
+        const p = Math.min(1, (now - startTime) / fadeMs);
+        audio.volume = p * p * targetVol; // smooth ease-in curve
+        if (p < 1) fadeRaf = requestAnimationFrame(stepFade);
+      };
+
+      audio.play().then(() => {
+        fadeRaf = requestAnimationFrame(stepFade);
+      }).catch(() => {
+        // Fallback only if browser blocked autoplay before user click
+        if (fallbackText && window.speechSynthesis) {
+          const u = new SpeechSynthesisUtterance(fallbackText);
+          u.lang = audioLang === "en" ? "en-US" : (audioLang === "es" ? "es-ES" : (audioLang === "ar" ? "ar-SA" : "fr-FR"));
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    function previewCurrentVoice() {
+      const wasEnabled = audioEnabled;
+      audioEnabled = true;
+      updateMuteButton();
+      playHumanVoice("VOICE_ORTHO_SLOW", "", true);
+      if (!wasEnabled) updateAudioStatusLine(false, false);
+    }
+
+    function toggleAudioEnabled() {
+      audioEnabled = !audioEnabled;
+      if (!audioEnabled) stopHumanAudio();
+      updateMuteButton();
+      updateAudioStatusLine(Boolean(lastFrameOrch?.device_screen?.audio_muted), Boolean(lastFrameOrch?.vocal_prompt));
+    }
+
+    function updateMuteButton() {
+      const btn = document.getElementById("audioMuteBtn");
+      btn.classList.toggle("muted", !audioEnabled);
+      document.getElementById("audioIconOn").style.display = audioEnabled ? "block" : "none";
+      document.getElementById("audioIconOff").style.display = audioEnabled ? "none" : "block";
+      btn.title = uiLang === "en"
+        ? (audioEnabled ? "Mute bedside voice" : "Enable bedside voice")
+        : (audioEnabled ? "Couper la voix du boîtier" : "Activer la voix du boîtier");
+    }
+
+    function updateVoiceGenderOptions() {
+      const t = I18N[uiLang];
+      const names = VOICE_NAMES[audioLang] || VOICE_NAMES.fr;
+      const sel = document.getElementById("voiceGenderSelect");
+      sel.options[0].textContent = `${t.femaleWord} · ${names.female}`;
+      sel.options[1].textContent = `${t.maleWord} · ${names.male}`;
+    }
+
+    function updateAudioStatusLine(isDeafMuted, isSpeaking) {
+      const t = I18N[uiLang];
+      const vName = (VOICE_NAMES[audioLang] || VOICE_NAMES.fr)[voiceGender];
+      const el = document.getElementById("scrAudio");
+      if (isDeafMuted) {
+        el.textContent = t.audioMutedDeaf;
+      } else if (isSpeaking && audioEnabled) {
+        el.textContent = t.audioPlaying(vName, audioLang);
+      } else {
+        el.textContent = t.audioIdle(vName, audioLang, audioEnabled);
+      }
+    }
+
+    async function onAudioVoiceChange() {
+      audioLang = document.getElementById("audioLangSelect").value;
+      voiceGender = document.getElementById("voiceGenderSelect").value;
+      lastPlayedKey = "";
+      stopHumanAudio();
+      document.getElementById("deviceCopy").dir = audioLang === "ar" ? "rtl" : "ltr";
+      updateVoiceGenderOptions();
+      if (lastFrameOrch) {
+        applyOrchestratorTexts(lastFrameOrch);
+      } else {
+        const sc = (SCREEN_COPY[audioLang] || SCREEN_COPY.fr)[currentLux < 10 ? "DIM_CLOCK" : "DIM_DAY"];
+        document.getElementById("scrHeadline").textContent = sc[0];
+        document.getElementById("scrMsg").textContent = sc[1];
+        updateAudioStatusLine(false, false);
+      }
+      await onSelectPatient();
+    }
+
+    /* =========================================================================
+       UI TRANSLATION & HELPERS
+       ========================================================================= */
+    function formatRoom(bedId) {
+      const t = I18N[uiLang];
+      if (!bedId) return t.roomWord;
+      const m = String(bedId).match(/\d+/);
+      return m ? `${t.roomWord} ${parseInt(m[0], 10)}` : bedId;
+    }
+
+    function renderDemoCards() {
+      const list = document.getElementById("demoList");
+      list.innerHTML = DEMO_CARDS.map(c => `
+        <button class="demo-item" type="button" onclick="runPreset('${c.pid}','${c.scenario}',0.8,${c.lux})">
+          <span class="demo-item-top">
+            <span class="demo-item-title">${c.title[uiLang]}</span>
+            <span class="lvl-badge ${c.badgeClass}">${c.badge[uiLang]}</span>
+          </span>
+          <span class="demo-item-desc">${c.desc[uiLang]}</span>
+        </button>
+      `).join("");
+    }
+
+    function setUiLang(lang) {
+      uiLang = lang === "en" ? "en" : "fr";
+      document.documentElement.lang = uiLang;
+      const t = I18N[uiLang];
+      document.title = t.pageTitle;
+
+      document.getElementById("uiLangFr").classList.toggle("active", uiLang === "fr");
+      document.getElementById("uiLangEn").classList.toggle("active", uiLang === "en");
+
+      // Synchronize voice language automatically when switching between FR & EN (unless user selected ES/AR)
+      if (audioLang === "fr" || audioLang === "en") {
+        audioLang = uiLang;
+        document.getElementById("audioLangSelect").value = audioLang;
+      }
+
+      document.getElementById("openSimLabel").textContent = t.demos;
+      document.getElementById("hdrPrivacyText").innerHTML = `${t.privacyPrefix}<strong class="num" id="audioBytes">0 ${t.bytesUnit}</strong>`;
+      document.getElementById("camResetLabel").textContent = t.recenter;
+      document.getElementById("camResetBtn").title = t.recenterTip;
+      document.getElementById("deviceTitle").textContent = t.wallScreen;
+      document.getElementById("tabPatient").textContent = t.patientView;
+      document.getElementById("tabNurse").textContent = t.nurseView;
+      document.getElementById("kPresence").textContent = t.presenceK;
+      document.getElementById("kMic").textContent = t.micK;
+      document.getElementById("kScore").textContent = t.scoreK;
+      document.getElementById("triageHeading").textContent = t.triageHeading;
+      document.getElementById("triageHipBtn").textContent = t.triageHip;
+      document.getElementById("triageOkBtn").textContent = t.triageOk;
+      document.getElementById("triageNoneBtn").textContent = t.triageNone;
+      document.getElementById("triageSpeakLbl").textContent = t.triageSpeak;
+      document.getElementById("ackBtn").textContent = t.ack;
+      document.getElementById("reportBtnLbl").textContent = uiLang === "en" ? "Clinical PDF" : "Rapport PDF";
+      document.getElementById("pagerTitle").textContent = t.pagerTitle;
+      document.getElementById("pagerAckBtn").textContent = t.pagerOkBtn;
+      document.getElementById("pagerTestBtn").textContent = t.pagerTestBtn;
+      document.getElementById("pagerModeBtn").textContent = pagerVibeOnly ? t.pagerVibeOnly : t.pagerVibeBeep;
+      renderPager(lastEvents, false);
+      updateConfigI18n();
+      document.getElementById("tiltBtn").textContent = isBoxTilted ? t.resetTilt : t.testTilt;
+      document.getElementById("careToggleBtn").textContent = isCarePaused ? t.resumeCare : t.pauseCare;
+      document.getElementById("drawerShortcuts").textContent = t.shortcuts;
+      document.getElementById("deviceCopy").dir = audioLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("drawerTitle").textContent = t.demos;
+      document.getElementById("drawerCloseBtn").textContent = t.close;
+      document.getElementById("modeStepBtn").textContent = t.modeStep;
+      document.getElementById("modeContBtn").textContent = t.modeCont;
+      document.getElementById("drawerModeHint").textContent = demoStepMode ? t.hintStep : t.hintCont;
+      document.getElementById("resetRoomBtn").textContent = t.resetRoom;
+      document.getElementById("voiceBoxTitle").textContent = t.voiceBoxTitle;
+      document.getElementById("voiceBoxBadge").textContent = t.voiceBoxBadge;
+      document.getElementById("previewVoiceLbl").textContent = t.previewVoice;
+      document.getElementById("foldPatientsTitle").textContent = t.foldPatients;
+      document.getElementById("foldTelemetryTitle").textContent = t.foldTelemetry;
+      document.querySelectorAll(".fold-hint").forEach(el => { el.textContent = t.showWord; });
+      document.getElementById("scAutoBtn").textContent = t.scAuto;
+      document.getElementById("scTurnBtn").textContent = t.scTurn;
+      document.getElementById("scTiExitBtn").textContent = t.scTiExit;
+      document.getElementById("scFall15Btn").textContent = t.scFall15;
+      document.getElementById("luxFieldLbl").textContent = t.luxField;
+      document.getElementById("civFieldLbl").textContent = t.civField;
+      const civSel = document.getElementById("civSelect");
+      civSel.options[0].textContent = t.civNeutral;
+      civSel.options[1].textContent = t.civM;
+      civSel.options[2].textContent = t.civF;
+
+      ["LYING", "SITTING_IN_BED", "BED_EDGE", "STANDING", "FALL"].forEach(k => {
+        document.getElementById("pl-" + k).textContent = t.shortStates[k];
+      });
+
+      renderDemoCards();
+      updateVoiceGenderOptions();
+      updateMuteButton();
+      renderFooterMeta();
+      if (activePatient) renderPatientFlags(activePatient);
+      renderAlerts(lastEvents);
+      if (lastPlayback || demoCompleted) renderPlaybackBar(lastPlayback, demoCompleted);
+      updateEnvLabel(currentLux, currentLedState);
+      if (!lastFrameOrch) {
+        document.getElementById("stateText").textContent = t.states.EMPTY;
+        document.getElementById("scenarioTag").textContent = t.orbitHint;
+        document.getElementById("decisionTitle").textContent = t.calmStandby;
+        document.getElementById("decisionLevelBadge").textContent = t.levels.NONE;
+        document.getElementById("decisionReason").textContent = t.calmIntro;
+        document.getElementById("kpiPresence").textContent = t.patientAlone;
+        document.getElementById("kpiMic").textContent = t.micOff;
+        document.getElementById("hbText").textContent = `${t.sensorOnline} · 0.0°`;
+        document.getElementById("nsSensors").textContent = t.radarTilt("0.0");
+        document.getElementById("scrBright").textContent = t.bright(8);
+        document.getElementById("scrHeadline").textContent = uiLang === "en" ? "02:14 · NIGHT" : "02:14 · NUIT";
+        document.getElementById("scrMsg").textContent = uiLang === "en"
+          ? "Lens-free monitoring · 0 B audio retained"
+          : "Surveillance sans caméra · 0 octet audio conservé";
+        updateAudioStatusLine(false, false);
+      } else {
+        applyOrchestratorTexts(lastFrameOrch);
+      }
+
+      if (allPatients.length) {
+        renderPatientSelect();
+        onSelectPatient();
+      }
+    }
+
+    function renderFooterMeta() {
+      const h = lastHealth;
+      if (!h) return;
+      document.getElementById("modelMeta").textContent = uiLang === "en"
+        ? `100% Edge · Raspberry Pi · TinyML ${h.model_size_kb} KB on real TI IWR6843 · ${h.patients_loaded} profiles · Offline`
+        : `100 % Edge · Raspberry Pi · TinyML ${h.model_size_kb} Ko sur TI IWR6843 réel · ${h.patients_loaded} profils · Sans Cloud`;
+      document.getElementById("wsStatus").textContent = document.getElementById("wsDot").classList.contains("warn")
+        ? I18N[uiLang].wsOff : I18N[uiLang].wsOn;
+    }
+
+    function setDemoMode(isStep) {
+      demoStepMode = Boolean(isStep);
+      const t = I18N[uiLang];
+      document.getElementById("modeStepBtn").classList.toggle("active", demoStepMode);
+      document.getElementById("modeContBtn").classList.toggle("active", !demoStepMode);
+      document.getElementById("drawerModeHint").textContent = demoStepMode ? t.hintStep : t.hintCont;
+    }
+
+    function renderPlaybackBar(pb, completed = false) {
+      lastPlayback = pb;
+      const t = I18N[uiLang];
+      const bar = document.getElementById("demoBar");
+      const dot = document.getElementById("stepDot");
+      const title = document.getElementById("stepTitle");
+      const sub = document.getElementById("stepSub");
+      const nextBtn = document.getElementById("stepNextBtn");
+      const nextLbl = document.getElementById("stepNextLabel");
+      const ppBtn = document.getElementById("playPauseBtn");
+      const prog = document.getElementById("demoProgress");
+
+      if (!pb && !completed) {
+        bar.classList.remove("show");
+        demoActive = false;
+        demoCompleted = false;
+        demoPaused = false;
+        return;
+      }
+
+      bar.classList.add("show");
+      demoActive = !completed;
+      demoCompleted = completed;
+
+      if (completed) {
+        demoPaused = false;
+        dot.className = "step-dot done";
+        prog.style.width = "100%";
+        const scKey = pb?.scenario || lastDemoRun?.scenario;
+        const niceName = (scKey && t.scenarios[scKey]) || t.demos;
+        title.textContent = `${t.doneTitle} · ${niceName}`;
+        sub.textContent = t.doneSub;
+        nextLbl.textContent = t.replay;
+        nextBtn.disabled = false;
+        ppBtn.style.display = "none";
+        return;
+      }
+
+      ppBtn.style.display = "inline-flex";
+      demoPaused = Boolean(pb.paused);
+      prog.style.width = `${Math.round((pb.progress || 0) * 100)}%`;
+
+      const stepNum = pb.step_index || 0;
+      const niceName = t.scenarios[pb.scenario] || pb.scenario || "";
+      const stepLabel = uiLang === "en" ? (pb.step_label_en || pb.step_label) : pb.step_label;
+
+      if (demoPaused) {
+        dot.className = "step-dot paused";
+        title.textContent = stepNum > 0
+          ? `${t.stepWord} ${stepNum} · ${stepLabel || ""}`
+          : `${t.pauseBtn} · ${niceName}`;
+        sub.textContent = t.stepPausedSub;
+        nextLbl.textContent = t.stepNext;
+        nextBtn.disabled = false;
+        ppBtn.textContent = t.contBtn;
+      } else {
+        dot.className = "step-dot";
+        title.textContent = pb.step_mode
+          ? `${t.transitioning} · ${niceName}`
+          : `${t.slowPlay} · ${niceName}`;
+        sub.textContent = pb.step_mode ? t.transitionSub : t.slowSub;
+        nextLbl.textContent = t.stepNext;
+        nextBtn.disabled = Boolean(pb.step_mode);
+        ppBtn.textContent = t.pauseBtn;
+      }
+    }
+
+    async function onStepNextOrReplay() {
+      if (demoCompleted && lastDemoRun) {
+        if (lastDemoRun.pid) {
+          await runPreset(lastDemoRun.pid, lastDemoRun.scenario, lastDemoRun.speed, lastDemoRun.lux);
+        } else {
+          await playScenario(lastDemoRun.scenario, lastDemoRun.speed);
+        }
+        return;
+      }
+      if (demoActive) {
+        stopHumanAudio();
+        await fetch("/api/scenarios/next", { method: "POST" });
+      }
+    }
+
+    async function onTogglePlayPause() {
+      if (!demoActive) return;
+      if (demoPaused) {
+        await fetch("/api/scenarios/resume?speed=0.55", { method: "POST" });
+      } else {
+        await fetch("/api/scenarios/pause", { method: "POST" });
+      }
+    }
+
+    let currentScreenTab = "patient";
+    function setScreenTab(tab) {
+      currentScreenTab = tab;
+      const isP = tab === "patient";
+      document.getElementById("tabPatient").classList.toggle("active", isP);
+      document.getElementById("tabNurse").classList.toggle("active", !isP);
+      document.getElementById("tabPatient").setAttribute("aria-selected", String(isP));
+      document.getElementById("tabNurse").setAttribute("aria-selected", String(!isP));
+      document.getElementById("patientScreenView").style.display = isP ? "flex" : "none";
+      document.getElementById("nurseScreenView").classList.toggle("show", !isP);
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (simDrawer.open) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+      if (e.key === "b" || e.key === "B") {
+        setScreenTab(currentScreenTab === "patient" ? "nurse" : "patient");
+        return;
+      }
+      if (e.key === "m" || e.key === "M") {
+        toggleAudioEnabled();
+        return;
+      }
+      if (!demoActive && !demoCompleted) return;
+      if (e.code === "Space" || e.code === "ArrowRight") {
+        e.preventDefault();
+        if (demoCompleted || demoPaused) onStepNextOrReplay();
+        else onTogglePlayPause();
+      }
+    });
+
+    function formatAlertTitle(e) {
+      const t = I18N[uiLang];
+      const room = formatRoom(e.bed_id);
+      if (e.event === "fall_confirmed" && e.voice_triage && !e.voice_triage.conscious) {
+        return `${room} · ${t.events.fall_unresponsive}`;
+      }
+      return `${room} · ${t.events[e.event] || "Alert"}`;
+    }
+
+    function formatAlertDetail(e) {
+      const en = uiLang === "en";
+      if (e.voice_triage) {
+        if (!e.voice_triage.conscious) {
+          return en
+            ? "No vocal response after 15s — immediate intervention required."
+            : "Aucune réponse vocale après 15 s : intervention immédiate.";
+        }
+        if (e.voice_triage.pain_reported) {
+          return en
+            ? `Patient conscious — pain reported: ${e.voice_triage.pain_reported}.`
+            : `Patient conscient : douleur signalée (${e.voice_triage.pain_reported}).`;
+        }
+        return en ? "Patient conscious — no pain reported." : "Patient conscient : aucune douleur signalée.";
+      }
+      if (e.event === "sensor_maintenance_alert") {
+        return en ? "Sensor tilt detected — inspect wall unit alignment." : (e.details || "Inclinaison capteur détectée : vérifier le boîtier.");
+      }
+      const byVoice = en ? {
+        VISUAL_ONLY_DEAF: "Deaf mode: high-contrast bedside message displayed (audio muted).",
+        VOICE_ORTHO_SLOW: "Slow-down voice guidance played + amber floor LED.",
+        VOICE_REORIENT_CALM: "Calm reorientation guidance played.",
+        VOICE_SEDATIVE_WAIT: "Wait-for-nurse guidance played (sedative medication).",
+        VOICE_URGENCY_TOILET: "Bathroom assistance guidance played.",
+        VOICE_MOBILITY_AID: "Mobility aid reminder played.",
+        VOICE_CHECK_DISTRESS: e.event === "fall_confirmed"
+          ? "15s local microphone opened for voice triage."
+          : "Vocal distress check initiated.",
+      } : {
+        VISUAL_ONLY_DEAF: "Mode sourd : message haute visibilité affiché (audio coupé).",
+        VOICE_ORTHO_SLOW: "Consigne de ralentissement diffusée + éclairage ambre.",
+        VOICE_REORIENT_CALM: "Consigne de réorientation calme diffusée.",
+        VOICE_SEDATIVE_WAIT: "Consigne d'attente soignant diffusée (traitement sédatif).",
+        VOICE_URGENCY_TOILET: "Consigne d'assistance toilettes diffusée.",
+        VOICE_MOBILITY_AID: "Rappel d'aide à la marche diffusé.",
+        VOICE_CHECK_DISTRESS: e.event === "fall_confirmed"
+          ? "Micro local ouvert 15 s pour vérifier l'état du patient."
+          : "Vérification vocale de malaise lancée.",
+      };
+      return byVoice[e.voice_id_triggered] || e.details || "";
+    }
+
+    hCanvas.width = 410 * devicePixelRatio;
+    hCanvas.height = 68 * devicePixelRatio;
+
+    function renderSparkline() {
+      hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+      const w = hCanvas.width, h = hCanvas.height;
+      if (heightHistory.length < 2) return;
+      hCtx.strokeStyle = "#2D6A5B"; hCtx.lineWidth = 2 * devicePixelRatio;
+      hCtx.beginPath();
+      heightHistory.forEach((z, idx) => {
+        const x = (idx / Math.max(heightHistory.length - 1, 1)) * w;
+        const y = h - (Math.max(0, Math.min(2.0, z)) / 2.0) * h;
+        if (idx === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
+      });
+      hCtx.stroke();
+    }
+
+    function updateStageHendrich(score, maxScore = 16, delta = 0, deltaTag = null) {
+      const el = document.getElementById("stageHendrichBadge");
+      const val = document.getElementById("stageHendrichVal");
+      if (!el || !val) return;
+      const sc = Number(score ?? 0);
+      const d = Number(delta ?? 0);
+      const isHigh = sc >= 5;
+      const isMod = !isHigh && sc >= 3;
+      const en = uiLang === "en";
+      el.className = `stage-hendrich num${isHigh ? " h2-high" : (isMod ? " h2-mod" : "")}`;
+
+      const tagLabels = en ? {
+        assisted: "Assisted",
+        unresponsive_fall: `+${d} post-fall · Critical`,
+        post_fall: `+${d} post-fall`,
+        agitation: `+${d} agitation`,
+        unassisted_exit: `+${d} unassisted`,
+        bed_exit_risk: `+${d} sit-up`,
+      } : {
+        assisted: "Assisté",
+        unresponsive_fall: `+${d} post-chute · Critique`,
+        post_fall: `+${d} post-chute`,
+        agitation: `+${d} agitation`,
+        unassisted_exit: `+${d} lever seul`,
+        bed_exit_risk: `+${d} lever`,
+      };
+
+      if (deltaTag === "assisted") {
+        val.textContent = `${sc} / ${maxScore} · ${tagLabels.assisted}`;
+      } else if (d > 0 && deltaTag && tagLabels[deltaTag]) {
+        val.textContent = `${sc} / ${maxScore} (${tagLabels[deltaTag]})`;
+      } else {
+        val.textContent = isHigh
+          ? `${sc} / ${maxScore} · ${en ? "High risk" : "Haut risque"}`
+          : `${sc} / ${maxScore}`;
+      }
+    }
+
+    function renderPatientFlags(patient) {
+      if (!patient) return;
+      activePatient = patient;
+      const t = I18N[uiLang];
+      const room = formatRoom(patient.bed_id);
+      const f = patient.flags || {};
+      const tags = [];
+      if (f.exit_policy === "strict_bed_rest") {
+        tags.push(`<span class="flag-tag warn">${uiLang === "en" ? "Strict bed rest" : "Alitement strict"}</span>`);
+      }
+      if (f.hearing_impaired) tags.push(`<span class="flag-tag deaf">${t.flags.deaf}</span>`);
+      if (f.cognitive_impairment) tags.push(`<span class="flag-tag warn">${t.flags.cognitive}</span>`);
+      if (f.ortho_hypotension) tags.push(`<span class="flag-tag warn">${t.flags.ortho}</span>`);
+      if (f.sedative_active) tags.push(`<span class="flag-tag warn">${t.flags.sedative}</span>`);
+      if (f.diuretic_active) tags.push(`<span class="flag-tag warn">${t.flags.diuretic}</span>`);
+      if (f.insulin_risk) tags.push(`<span class="flag-tag warn">${t.flags.insulin}</span>`);
+      if (f.visual_impairment) tags.push(`<span class="flag-tag">${t.flags.visual}</span>`);
+      if (f.mobility_aid) tags.push(`<span class="flag-tag">${t.flags.aids[f.mobility_aid] || f.mobility_aid}</span>`);
+      if (!tags.length) tags.push(`<span class="flag-tag safe">${t.flags.autonomous}</span>`);
+      document.getElementById("flagsWrap").innerHTML = tags.slice(0, 4).join("");
+
+      const sectorLabel = (t.sectors && t.sectors[patient.sector]) || patient.sector;
+      const h2Max = patient.risk_score_max || 16;
+      const h2Tag = patient.risk_score >= 5
+        ? (uiLang === "en" ? " · High" : " · Haut")
+        : "";
+      document.getElementById("hdrBed").textContent = `${room} · Hendrich II ${patient.risk_score}/${h2Max}`;
+      document.getElementById("roomHeading").textContent = room;
+      document.getElementById("stationHeading").textContent = `${t.nursingStation} · ${sectorLabel}`;
+      document.getElementById("kpiScore").textContent = `${patient.risk_score} / ${h2Max}${h2Tag}`;
+      updateStageHendrich(patient.risk_score, h2Max);
+      const rmDigits = String(patient.bed_id || "").match(/\d+/);
+      const oledRm = document.getElementById("pagerOledRoom");
+      if (oledRm && !lastEvents.some(e => !e.acknowledged)) {
+        oledRm.textContent = rmDigits ? `${uiLang === "en" ? "RM" : "CH."} ${parseInt(rmDigits[0], 10)}` : (patient.bed_id || "CH.");
+      }
+      document.getElementById("nsBed").textContent = `${room} · Hendrich II ${patient.risk_score}/${h2Max}`;
+      document.getElementById("patientSummary").innerHTML = uiLang === "en"
+        ? `<strong>${room}</strong> (${patient.patient_ref}) · ${patient.age} y/o · ${sectorLabel}<br>Mobility: ${patient.mobility} · Hendrich II: <strong>${patient.risk_score}/${h2Max}</strong>${patient.risk_score >= 5 ? " (High risk ≥ 5)" : ""}<br>Scenario: "${patient.simulated_situation}"`
+        : `<strong>${room}</strong> (${patient.patient_ref}) · ${patient.age} ans · ${sectorLabel}<br>Mobilité : ${patient.mobility} · Hendrich II : <strong>${patient.risk_score}/${h2Max}</strong>${patient.risk_score >= 5 ? " (Haut risque ≥ 5)" : ""}<br>Situation : « ${patient.simulated_situation} »`;
+    }
+
+    function renderPatientSelect() {
+      const sel = document.getElementById("patientSelect");
+      const cur = sel.value || activePatient?.patient_ref || "P017";
+      sel.innerHTML = allPatients.map(pt =>
+        `<option value="${pt.patient_ref}" ${pt.patient_ref === cur ? "selected" : ""}>${formatRoom(pt.bed_id)} · ${pt.age} ${uiLang === "en" ? "y/o" : "ans"} · HII ${pt.risk_score}/${pt.risk_score_max || 16} · ${pt.simulated_situation}</option>`
+      ).join("");
+    }
+
+    let pagerAudioCtx = null;
+    let lastPagedEventSig = "";
+    let pagerVibeOnly = false;
+    let pagerTestTimer = null;
+
+    function togglePagerVibeMode() {
+      pagerVibeOnly = !pagerVibeOnly;
+      const t = I18N[uiLang];
+      document.getElementById("pagerModeBtn").textContent = pagerVibeOnly ? t.pagerVibeOnly : t.pagerVibeBeep;
+    }
+
+    function playPagerBeep(level, forceHapticHum = false) {
+      if (!audioEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!pagerAudioCtx) pagerAudioCtx = new AudioCtx();
+        if (pagerAudioCtx.state === "suspended") pagerAudioCtx.resume();
+        const now = pagerAudioCtx.currentTime + 0.02;
+
+        // Subtle low-frequency pocket vibration motor hum (realistic buzz feedback)
+        const buzzPulses = level === "CRITICAL_RED"
+          ? [[0.00, 0.16], [0.22, 0.16], [0.44, 0.22]]
+          : [[0.00, 0.18], [0.24, 0.18]];
+        buzzPulses.forEach(([offset, dur]) => {
+          const osc = pagerAudioCtx.createOscillator();
+          const gain = pagerAudioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(115, now + offset);
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.075, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+          osc.connect(gain);
+          gain.connect(pagerAudioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + dur + 0.02);
+        });
+
+        if (pagerVibeOnly && !forceHapticHum) return;
+        if (pagerVibeOnly) return;
+
+        const pulses = level === "CRITICAL_RED"
+          ? [[1046, 0.00, 0.10, 0.14], [1046, 0.14, 0.10, 0.14], [1318, 0.28, 0.15, 0.16]]
+          : level === "MAINTENANCE"
+          ? [[660, 0.00, 0.14, 0.10]]
+          : [[880, 0.00, 0.09, 0.11], [1175, 0.12, 0.13, 0.11]];
+        pulses.forEach(([freq, offset, dur, peak]) => {
+          const osc = pagerAudioCtx.createOscillator();
+          const gain = pagerAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + offset);
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.linearRampToValueAtTime(peak, now + offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+          osc.connect(gain);
+          gain.connect(pagerAudioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function testPagerVibration() {
+      const strip = document.getElementById("pagerStrip");
+      const msgEl = document.getElementById("pagerMsg");
+      const oledSt = document.getElementById("pagerOledSt");
+      clearTimeout(pagerTestTimer);
+      strip.classList.add("is-vibrating", "is-test-buzz");
+      oledSt.textContent = uiLang === "en" ? "BUZZ !" : "VIBRE !";
+      msgEl.textContent = uiLang === "en" ? "Test pocket vibration active..." : "Test vibration poche en cours...";
+      playPagerBeep("PRE_ALERT_ORANGE", true);
+      if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+      pagerTestTimer = setTimeout(() => {
+        strip.classList.remove("is-test-buzz");
+        renderPager(lastEvents, false);
+      }, 1300);
+    }
+
+    function shortRoomCode(bedId) {
+      const m = String(bedId || activePatient?.bed_id || "").match(/\d+/);
+      return m ? `${uiLang === "en" ? "RM" : "CH."} ${parseInt(m[0], 10)}` : (bedId || "CH.");
+    }
+
+    function renderPager(events, allowBeep = true) {
+      const strip = document.getElementById("pagerStrip");
+      const msgEl = document.getElementById("pagerMsg");
+      const stateEl = document.getElementById("pagerState");
+      const okBtn = document.getElementById("pagerAckBtn");
+      const testBtn = document.getElementById("pagerTestBtn");
+      const oledRm = document.getElementById("pagerOledRoom");
+      const oledSt = document.getElementById("pagerOledSt");
+      const t = I18N[uiLang];
+      const list = events || [];
+
+      if (!list.length) {
+        strip.className = "pager-strip";
+        msgEl.textContent = t.pagerIdle;
+        oledRm.textContent = shortRoomCode(activePatient?.bed_id);
+        oledSt.textContent = uiLang === "en" ? "IDLE" : "VEILLE";
+        stateEl.style.display = "none";
+        okBtn.style.display = "none";
+        testBtn.style.display = "inline-flex";
+        lastPagedEventSig = "";
+        return;
+      }
+
+      const unack = [...list].reverse().find(e => !e.acknowledged);
+      if (!unack) {
+        const last = list[list.length - 1];
+        strip.className = "pager-strip is-ack";
+        msgEl.textContent = `${formatAlertTitle(last)}`;
+        oledRm.textContent = shortRoomCode(last.bed_id);
+        oledSt.textContent = "✓ OK";
+        stateEl.textContent = `✓ ${t.pagerAcked}`;
+        stateEl.style.display = "inline-flex";
+        okBtn.style.display = "none";
+        testBtn.style.display = "none";
+        return;
+      }
+
+      if (unack.pager_enabled === false) {
+        strip.className = "pager-strip";
+        msgEl.textContent = `${formatAlertTitle(unack)} · ${t.pagerSilent}`;
+        oledRm.textContent = shortRoomCode(unack.bed_id);
+        oledSt.textContent = uiLang === "en" ? "MUTE" : "MUET";
+        stateEl.style.display = "none";
+        okBtn.style.display = "none";
+        testBtn.style.display = "inline-flex";
+        return;
+      }
+
+      const lvl = unack.alert_level || "PRE_ALERT_ORANGE";
+      const sig = `${list.length}:${unack.event}:${unack.priority}:${lvl}`;
+      const isNew = sig !== lastPagedEventSig;
+      if (isNew) lastPagedEventSig = sig;
+
+      strip.className = `pager-strip ring-${lvl} is-vibrating`;
+      msgEl.textContent = `${t.pagerRinging} · ${formatAlertTitle(unack)}`;
+      oledRm.textContent = shortRoomCode(unack.bed_id);
+      oledSt.textContent = lvl === "CRITICAL_RED"
+        ? (uiLang === "en" ? "FALL !" : "CHUTE !")
+        : (lvl === "MAINTENANCE" ? "MAINT." : (uiLang === "en" ? "ALERT" : "ALERTE"));
+      stateEl.style.display = "none";
+      testBtn.style.display = "none";
+      okBtn.style.display = "inline-flex";
+      okBtn.textContent = t.pagerOkBtn;
+
+      if (allowBeep && isNew) {
+        playPagerBeep(lvl);
+        if (navigator.vibrate) {
+          navigator.vibrate(lvl === "CRITICAL_RED" ? [200, 90, 200, 90, 260] : [180, 90, 180]);
+        }
+      }
+    }
+
+    function renderAlerts(events) {
+      lastEvents = events || [];
+      const t = I18N[uiLang];
+      const box = document.getElementById("alertsList");
+      const ackBtn = document.getElementById("ackBtn");
+      document.getElementById("feedTitle").innerHTML = `${t.alertsTitle} (<span class="num" id="kpiAlerts">${lastEvents.length}</span>)`;
+      const hasUnack = lastEvents.some(e => !e.acknowledged);
+      ackBtn.style.display = hasUnack ? "inline-flex" : "none";
+      renderPager(lastEvents, true);
+
+      if (!lastEvents.length) {
+        box.innerHTML = `<div class="feed-empty">${t.noAlerts}</div>`;
+        return;
+      }
+
+      box.innerHTML = [...lastEvents].reverse().map(e => {
+        const lvl = e.alert_level || "PRE_ALERT_ORANGE";
+        const badgeText = t.levels[lvl] || "Alert";
+        const ackHtml = e.acknowledged ? `<span class="ack-tag">✓ ${t.ackDone}</span>` : "";
+        return `
+          <div class="feed-row ${e.acknowledged ? "is-ack" : ""}">
+            <div class="feed-row-body">
+              <span class="sev-dot ${lvl}"></span>
+              <div class="feed-row-main">
+                <strong>${formatAlertTitle(e)}</strong>
+                <p>${formatAlertDetail(e)}</p>
+              </div>
+            </div>
+            <div class="feed-badges">
+              ${ackHtml}
+              <span class="lvl-badge ${lvl}">${badgeText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateEnvLabel(lux, ledState) {
+      const t = I18N[uiLang];
+      const mode = lux < 10 ? t.night : t.day;
+      const ledLabel = t.leds[ledState] || t.leds.OFF;
+      document.getElementById("envTag").textContent = `${mode} · ${Math.round(lux)} lux · ${ledLabel}`;
+    }
+
+    function applyOrchestratorTexts(orch) {
+      const t = I18N[uiLang];
+      const scr = orch.device_screen || {};
+
+      document.getElementById("scenarioTag").textContent = lastScenarioName
+        ? (t.scenarios[lastScenarioName] || lastScenarioName)
+        : t.orbitHint;
+      updateEnvLabel(currentLux, orch.led_state);
+
+      const sb = document.getElementById("stateBadge");
+      sb.className = "stage-status state-" + orch.confirmed_state;
+      document.getElementById("stateText").textContent = t.states[orch.confirmed_state] || orch.confirmed_state;
+      document.getElementById("stateConf").textContent = `${Math.round(orch.confidence * 100)} %`;
+
+      const kb = document.getElementById("kinBadge");
+      if (orch.kinematic_event) {
+        kb.textContent = t.kins[orch.kinematic_event] || orch.kinematic_event;
+        kb.className = "kin-chip show";
+      } else {
+        kb.className = "kin-chip";
+      }
+
+      const unit = document.getElementById("deviceUnit");
+      const mode = scr.mode || "DIM_CLOCK";
+      unit.className = "device-unit mode-" + mode;
+      const scDict = SCREEN_COPY[audioLang] || SCREEN_COPY.fr;
+      let scPair = null;
+      if (mode === "MAINTENANCE") scPair = scDict.MAINTENANCE;
+      else if (mode === "CARE_PAUSED") scPair = orch.caregiver_present ? scDict.CAREGIVER : scDict.CARE_PAUSED;
+      else if (mode === "DIM_CLOCK") scPair = currentLux < 10 ? scDict.DIM_CLOCK : scDict.DIM_DAY;
+      else if (scDict[orch.voice_id]) scPair = scDict[orch.voice_id];
+
+      document.getElementById("deviceCopy").dir = audioLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("scrHeadline").textContent = scPair ? scPair[0] : (scr.headline || scDict.DIM_CLOCK[0]);
+      document.getElementById("scrMsg").textContent = scPair ? scPair[1] : (scr.message || "");
+      document.getElementById("scrBright").textContent = t.bright(scr.brightness_pct ?? 8);
+      updateAudioStatusLine(Boolean(scr.audio_muted), Boolean(orch.vocal_prompt));
+
+      isBoxTilted = !orch.heartbeat_ok || Math.abs(orch.imu_tilt_deg) >= 5.0;
+      document.getElementById("careToggleBtn").textContent = isCarePaused ? t.resumeCare : t.pauseCare;
+      document.getElementById("tiltBtn").textContent = isBoxTilted ? t.resetTilt : t.testTilt;
+
+      const lvl = orch.alert_level || "NONE";
+      document.getElementById("decisionBox").className = "decision-box lvl-" + lvl;
+      document.getElementById("decisionTitle").textContent =
+        lvl === "MAINTENANCE" ? t.decisions.MAINTENANCE : (t.decisions[orch.voice_id] || t.calmStandby);
+      const badge = document.getElementById("decisionLevelBadge");
+      badge.className = "lvl-badge " + lvl;
+      badge.textContent = t.levels[lvl] || t.levels.NONE;
+
+      // Instant localized decision reason even when switching FR/EN while paused
+      const reasonByVoiceEn = {
+        VISUAL_ONLY_DEAF: "Hearing impairment profile: audio muted, high-contrast screen and immediate nurse alert.",
+        LED_GUIDANCE_ONLY: "Darkness or reduced vision: soft floor LED guidance without alarm fatigue.",
+        VOICE_REORIENT_CALM: "Nocturnal disorientation: calm vocal reorientation.",
+        VOICE_ORTHO_SLOW: "Rapid sit-up / orthostatic dizziness risk: calm slow-down voice guidance.",
+        VOICE_SEDATIVE_WAIT: "Active sedative medication: wait-for-nurse voice guidance.",
+        VOICE_URGENCY_TOILET: "Diuretic / urinary urgency: assisted bathroom guidance.",
+        VOICE_MOBILITY_AID: "Mobility aid required: reminder before standing.",
+        VOICE_CHECK_DISTRESS: lvl === "CRITICAL_RED"
+          ? "Fall confirmed by 60 GHz radar: critical alert, emergency screen and 15s voice triage."
+          : "Unusual agitation: vocal distress check and nurse pre-alert.",
+      };
+      const reasonByVoiceFr = {
+        VISUAL_ONLY_DEAF: "Surdité détectée : audio coupé, écran haute visibilité et alerte infirmière.",
+        LED_GUIDANCE_ONLY: "Obscurité ou vision réduite : guidage lumineux doux au sol sans alarme inutile.",
+        VOICE_REORIENT_CALM: "Désorientation nocturne : réorientation vocale calme.",
+        VOICE_ORTHO_SLOW: "Redressement brusque avec risque de vertige : consigne vocale de ralentissement.",
+        VOICE_SEDATIVE_WAIT: "Traitement sédatif actif : consigne vocale d'attente soignant.",
+        VOICE_URGENCY_TOILET: "Traitement diurétique : assistance toilettes proposée.",
+        VOICE_MOBILITY_AID: "Aide à la marche requise : rappel vocal avant le lever.",
+        VOICE_CHECK_DISTRESS: lvl === "CRITICAL_RED"
+          ? "Chute confirmée par radar 60 GHz : alerte critique, écran d'urgence et triage vocal 15 s."
+          : "Agitation inhabituelle : vérification vocale de malaise et pré-alerte.",
+      };
+      let displayReason = orch.decision_reason || "";
+      if (lvl === "MAINTENANCE") {
+        displayReason = uiLang === "en"
+          ? `Sensor box tilted/impacted (${orch.imu_tilt_deg.toFixed(1)}°): maintenance check required.`
+          : `Boîtier déplacé ou heurté (${orch.imu_tilt_deg.toFixed(1)}°) : vérification requise.`;
+      } else if (orch.caregiver_present) {
+        displayReason = uiLang === "en"
+          ? "Caregiver detected in the room (2+ radar targets): pre-exit alerts inhibited."
+          : "Soignant détecté dans la chambre (2+ cibles radar) : alertes pré-lever inhibées.";
+      } else if (orch.care_paused) {
+        displayReason = uiLang === "en"
+          ? "Care in progress (pause enabled on bedside screen): pre-exit alerts inhibited."
+          : "Soins en cours (pause activée sur l'écran) : alertes pré-lever inhibées.";
+      } else if (uiLang === "en" && reasonByVoiceEn[orch.voice_id]) {
+        displayReason = reasonByVoiceEn[orch.voice_id];
+      } else if (uiLang === "fr" && reasonByVoiceFr[orch.voice_id]) {
+        displayReason = reasonByVoiceFr[orch.voice_id];
+      } else if (orch.voice_id === "SILENT_NO_ACTION") {
+        const stName = (t.states[orch.confirmed_state] || orch.confirmed_state).toLowerCase();
+        displayReason = uiLang === "en"
+          ? `Calm standby (${stName}, ${Math.round(currentLux)} lux): no alert.`
+          : `Veille calme (${stName}, ${Math.round(currentLux)} lux) : aucune alerte.`;
+      }
+      document.getElementById("decisionReason").textContent = displayReason;
+
+      document.getElementById("kpiPresence").textContent = orch.caregiver_present
+        ? t.caregiverHere : (orch.care_paused ? t.carePaused : (orch.num_targets ? t.patientAlone : t.roomEmpty));
+      document.getElementById("kpiMic").textContent = orch.mic_active
+        ? t.micListen(Math.ceil(orch.mic_remaining_s)) : t.micOff;
+      const liveH2 = orch.live_risk_score ?? orch.risk_score;
+      const deltaH2 = orch.risk_delta ?? 0;
+      const tagH2 = orch.risk_delta_tag ?? null;
+      const h2TagLive = deltaH2 > 0
+        ? ` (+${deltaH2})`
+        : (liveH2 >= 5 ? (uiLang === "en" ? " · High" : " · Haut") : "");
+      document.getElementById("kpiScore").textContent = `${liveH2} / 16${h2TagLive}`;
+      updateStageHendrich(liveH2, 16, deltaH2, tagH2);
+      const ab = document.getElementById("audioBytes");
+      if (ab) ab.textContent = `${orch.audio_retained_bytes ?? 0} ${t.bytesUnit}`;
+      document.getElementById("nsSensors").textContent = t.radarTilt(orch.imu_tilt_deg.toFixed(1));
+
+      const hb = document.getElementById("hbBadge");
+      const badImu = !orch.heartbeat_ok || Math.abs(orch.imu_tilt_deg) >= 5.0;
+      hb.classList.toggle("alert", badImu);
+      document.getElementById("hbText").textContent = badImu
+        ? `${t.maintenance} · ${orch.imu_tilt_deg.toFixed(1)}°`
+        : `${t.sensorOnline} · ${orch.imu_tilt_deg.toFixed(1)}°`;
+
+      const ts = document.getElementById("triageStrip");
+      ts.classList.toggle("show", Boolean(orch.mic_active));
+      if (orch.mic_active) {
+        document.getElementById("triageState").textContent = t.triageRemaining(orch.mic_remaining_s.toFixed(0));
+      }
+    }
+
+    function handlePacket(msg) {
+      if (msg.bed_zone) room3d.updateState({ bedZone: msg.bed_zone });
+      if (msg.patient) renderPatientFlags(msg.patient);
+
+      if (msg.type === "reset") {
+        heightHistory = []; lastPlayedKey = ""; lastPagedEventSig = ""; currentLedState = "OFF"; isCarePaused = false; isBoxTilted = false;
+        lastFrameOrch = null; lastScenarioName = null;
+        stopHumanAudio();
+        room3d.updateState({
+          posture: "EMPTY", hasLive: false, ledState: "OFF",
+          imuTiltDeg: 0.0, caregiver: false, screenMode: "DIM_CLOCK"
+        });
+        renderAlerts([]); renderSparkline();
+        renderPlaybackBar(null, false);
+        const t = I18N[uiLang];
+        const scDict = SCREEN_COPY[audioLang] || SCREEN_COPY.fr;
+        const scIdle = currentLux < 10 ? scDict.DIM_CLOCK : scDict.DIM_DAY;
+        document.getElementById("scenarioTag").textContent = t.orbitHint;
+        document.getElementById("stateText").textContent = t.states.EMPTY;
+        document.getElementById("stateConf").textContent = "";
+        document.getElementById("stateBadge").className = "stage-status state-EMPTY";
+        document.getElementById("kinBadge").className = "kin-chip";
+        document.getElementById("decisionBox").className = "decision-box lvl-NONE";
+        document.getElementById("decisionTitle").textContent = t.calmStandby;
+        document.getElementById("decisionLevelBadge").className = "lvl-badge NONE";
+        document.getElementById("decisionLevelBadge").textContent = t.levels.NONE;
+        document.getElementById("decisionReason").textContent = t.calmIntro;
+        document.getElementById("triageStrip").classList.remove("show");
+        document.getElementById("micTranscript").textContent = "";
+        document.getElementById("careToggleBtn").textContent = t.pauseCare;
+        document.getElementById("tiltBtn").textContent = t.testTilt;
+        document.getElementById("hbBadge").classList.remove("alert");
+        document.getElementById("hbText").textContent = `${t.sensorOnline} · 0.0°`;
+        document.getElementById("nsSensors").textContent = t.radarTilt("0.0");
+        document.getElementById("kpiPresence").textContent = t.patientAlone;
+        document.getElementById("kpiMic").textContent = t.micOff;
+        document.getElementById("deviceUnit").className = "device-unit mode-DIM_CLOCK";
+        document.getElementById("deviceCopy").dir = audioLang === "ar" ? "rtl" : "ltr";
+        document.getElementById("scrHeadline").textContent = scIdle[0];
+        document.getElementById("scrMsg").textContent = scIdle[1];
+        document.getElementById("scrBright").textContent = t.bright(8);
+        updateAudioStatusLine(false, false);
+        updateEnvLabel(currentLux, "OFF");
+        return;
+      }
+
+      if (msg.type === "care_paused") {
+        isCarePaused = Boolean(msg.paused);
+        const t = I18N[uiLang];
+        const scDict = SCREEN_COPY[audioLang] || SCREEN_COPY.fr;
+        document.getElementById("careToggleBtn").textContent = isCarePaused ? t.resumeCare : t.pauseCare;
+        document.getElementById("kpiPresence").textContent = isCarePaused ? t.carePaused : t.patientAlone;
+        if (isCarePaused) {
+          stopHumanAudio();
+          document.getElementById("deviceUnit").className = "device-unit mode-CARE_PAUSED";
+          document.getElementById("scrHeadline").textContent = scDict.CARE_PAUSED[0];
+          document.getElementById("scrMsg").textContent = scDict.CARE_PAUSED[1];
+          document.getElementById("decisionBox").className = "decision-box lvl-NONE";
+          document.getElementById("decisionTitle").textContent = t.carePaused;
+          document.getElementById("decisionLevelBadge").className = "lvl-badge NONE";
+          document.getElementById("decisionLevelBadge").textContent = t.levels.NONE;
+          document.getElementById("decisionReason").textContent = uiLang === "en"
+            ? "Care in progress (pause enabled on bedside screen): pre-exit alerts inhibited."
+            : "Soins en cours (pause activée sur l'écran) : alertes pré-lever inhibées.";
+          room3d.updateState({ screenMode: "CARE_PAUSED" });
+        } else if (lastFrameOrch) {
+          lastFrameOrch.care_paused = false;
+          applyOrchestratorTexts(lastFrameOrch);
+          room3d.updateState({ screenMode: lastFrameOrch.device_screen?.mode || "DIM_CLOCK" });
+        } else {
+          const scIdle = currentLux < 10 ? scDict.DIM_CLOCK : scDict.DIM_DAY;
+          document.getElementById("deviceUnit").className = "device-unit mode-DIM_CLOCK";
+          document.getElementById("scrHeadline").textContent = scIdle[0];
+          document.getElementById("scrMsg").textContent = scIdle[1];
+          document.getElementById("decisionTitle").textContent = t.calmStandby;
+          document.getElementById("decisionReason").textContent = t.calmIntro;
+          room3d.updateState({ screenMode: "DIM_CLOCK" });
+        }
+        return;
+      }
+
+      if (msg.type === "acknowledged") {
+        stopHumanAudio();
+        document.getElementById("triageStrip").classList.remove("show");
+        document.getElementById("kpiMic").textContent = I18N[uiLang].micOff;
+        if (lastFrameOrch) lastFrameOrch.mic_active = false;
+        if (msg.event_log) renderAlerts(msg.event_log);
+        return;
+      }
+
+      if (msg.type === "playback_state") {
+        renderPlaybackBar(msg, false);
+        return;
+      }
+
+      if (msg.type === "voice_triage" && msg.event_log) {
+        renderAlerts(msg.event_log);
+        document.getElementById("triageStrip").classList.remove("show");
+        return;
+      }
+
+      if (msg.type === "scenario_complete") {
+        const t = I18N[uiLang];
+        const nice = t.scenarios[msg.scenario] || msg.scenario;
+        document.getElementById("scenarioTag").textContent = `${t.doneTitle} · ${nice}`;
+        renderPlaybackBar({ scenario: msg.scenario }, true);
+        return;
+      }
+
+      if (msg.type === "lux_updated") {
+        currentLux = Number(msg.ambient_lux);
+        room3d.updateState({ lux: currentLux });
+        document.getElementById("luxSlider").value = currentLux;
+        document.getElementById("luxVal").textContent = `${currentLux.toFixed(1)} lux`;
+        document.getElementById("roomStage").classList.toggle("is-dusk", currentLux < 10.0);
+        updateEnvLabel(currentLux, currentLedState);
+        return;
+      }
+
+      if (msg.type !== "frame") return;
+
+      const tgts = msg.radar.targets || [];
+      const perc = msg.perception;
+      const orch = msg.orchestrator;
+      const scr = orch.device_screen || {};
+      lastFrameOrch = orch;
+      lastScenarioName = msg.scenario || null;
+      currentLedState = orch.led_state;
+      currentLux = Number(orch.ambient_lux ?? currentLux);
+      isCarePaused = Boolean(orch.care_paused);
+
+      room3d.updateState({
+        posture: orch.confirmed_state,
+        hasLive: tgts.length > 0,
+        cx: tgts.length ? tgts[0].centroid.x : 0.0,
+        cy: tgts.length ? tgts[0].centroid.y : 1.90,
+        zTop: tgts.length ? (tgts[0].bbox_max_z || 1.68) : 1.68,
+        ledState: orch.led_state,
+        imuTiltDeg: orch.imu_tilt_deg || 0.0,
+        lux: currentLux,
+        caregiver: Boolean(orch.caregiver_present),
+        screenMode: scr.mode || "DIM_CLOCK",
+      });
+
+      document.getElementById("roomStage").classList.toggle("is-dusk", currentLux < 10.0);
+      applyOrchestratorTexts(orch);
+
+      // Play studio ElevenLabs offline human voice with fade-in (strictly muted for deaf patients)
+      if (!scr.audio_muted && orch.vocal_prompt && SPOKEN_VOICE_IDS.has(orch.voice_id)) {
+        playHumanVoice(orch.voice_id, orch.vocal_prompt, false);
+      }
+
+      const z90 = perc.metrics?.z_p90 ?? 0;
+      heightHistory.push(z90);
+      if (heightHistory.length > 90) heightHistory.shift();
+      renderSparkline();
+      const probs = perc.probabilities || {};
+      ["LYING", "SITTING_IN_BED", "BED_EDGE", "STANDING", "FALL"].forEach(cls => {
+        const pct = Math.round((probs[cls] || 0) * 100);
+        document.getElementById("p-" + cls).textContent = pct + "%";
+        document.getElementById("b-" + cls).style.width = pct + "%";
+      });
+
+      if (msg.playback) renderPlaybackBar(msg.playback, false);
+      if (msg.event_log) renderAlerts(msg.event_log);
+    }
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const ws = new WebSocket(`${proto}://${location.host}/ws/stream`);
+      ws.onopen = () => {
+        document.getElementById("wsDot").classList.remove("warn");
+        document.getElementById("wsStatus").textContent = I18N[uiLang].wsOn;
+      };
+      ws.onmessage = (ev) => handlePacket(JSON.parse(ev.data));
+      ws.onclose = () => {
+        document.getElementById("wsDot").classList.add("warn");
+        document.getElementById("wsStatus").textContent = I18N[uiLang].wsOff;
+        setTimeout(connectWS, 1500);
+      };
+    }
+
+    async function initData() {
+      const qLang = new URLSearchParams(location.search).get("lang");
+      if (qLang === "en") setUiLang("en");
+      renderDemoCards();
+      updateVoiceGenderOptions();
+      updateMuteButton();
+      connectWS();
+      try {
+        const [hRes, pRes] = await Promise.all([fetch("/api/health"), fetch("/api/patients")]);
+        lastHealth = await hRes.json();
+        const p = await pRes.json();
+        renderFooterMeta();
+        allPatients = p.patients || [];
+        const active = allPatients.find(x => x.patient_ref === p.active_patient_ref) || allPatients[0];
+        if (active) renderPatientFlags(active);
+        renderPatientSelect();
+        initConfigView(active?.patient_ref || "P017");
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       NURSE DEVICE CONFIGURATION DASHBOARD (SEPARATE TAB)
+       ========================================================================= */
+    let activeTab = "live";
+    let cfgSelectedRef = "P017";
+    let cfgDraftFlags = {};
+    let cfgDraftH2 = {};
+
+    const H2_BINARY_ITEMS = [
+      { key: "confusion_disorientation", pts: 4, syncFlag: "cognitive_impairment", fr: "Confusion / désorientation (+4)", en: "Confusion / disorientation (+4)" },
+      { key: "symptomatic_depression", pts: 2, missing: true, fr: "Dépression symptomatique (+2)", en: "Symptomatic depression (+2)" },
+      { key: "altered_elimination", pts: 1, syncFlag: "diuretic_active", fr: "Troubles d'élimination (+1)", en: "Altered elimination (+1)" },
+      { key: "dizziness_vertigo", pts: 1, syncFlag: "ortho_hypotension", fr: "Vertiges / hypotension (+1)", en: "Dizziness / vertigo (+1)" },
+      { key: "male_gender", pts: 1, missing: true, fr: "Sexe masculin (+1)", en: "Male gender (+1)" },
+      { key: "antiepileptics", pts: 2, fr: "Antiépileptiques (+2)", en: "Antiepileptics (+2)" },
+      { key: "benzodiazepines", pts: 1, fr: "Benzodiazépines (+1)", en: "Benzodiazepines (+1)" },
+    ];
+
+    const CFG_POLICIES = [
+      {
+        id: "strict_bed_rest",
+        strict: true,
+        title: { fr: "Alitement strict (ne pas se lever)", en: "Strict bed rest (no getting up)" },
+        badge: { fr: "Dès redressement", en: "On sit-up" },
+        desc: {
+          fr: "Alerte immédiate + bipeur DECT dès que le patient se redresse dans son lit.",
+          en: "Immediate alert + DECT pager as soon as the patient sits up in bed.",
+        },
+      },
+      {
+        id: "bed_edge",
+        strict: false,
+        title: { fr: "Pré-alerte bord de lit", en: "Bed-edge pre-alert" },
+        badge: { fr: "Standard risque", en: "Standard risk" },
+        desc: {
+          fr: "Guidage LED doux au lit, puis frein vocal et alerte lorsque les jambes passent au bord.",
+          en: "Soft floor LED in bed, then vocal brake and alert when swinging legs to bed edge.",
+        },
+      },
+      {
+        id: "standing_only",
+        strict: false,
+        title: { fr: "Lever surveillé (debout seul)", en: "Supervised standing only" },
+        badge: { fr: "Tolérant", en: "Relaxed" },
+        desc: {
+          fr: "Tolère la position assise au bord du lit ; alerte uniquement si le patient se met debout seul.",
+          en: "Allows sitting on bed edge; alerts only when standing up unassisted.",
+        },
+      },
+      {
+        id: "fall_only",
+        strict: false,
+        title: { fr: "Autonome (chute uniquement)", en: "Autonomous (fall only)" },
+        badge: { fr: "0 alarme lever", en: "0 exit alarms" },
+        desc: {
+          fr: "Zéro alarme de lever (anti-fatigue d'alarme), veille chute 24h/24 et LED douce la nuit.",
+          en: "Zero bed-exit alarms (anti-alarm fatigue), 24/7 fall detection and soft night LED.",
+        },
+      },
+    ];
+
+    const CFG_FLAGS = [
+      { key: "hearing_impaired", deaf: true, fr: "Surdité · Écran seul (audio coupé)", en: "Deaf · Screen only (audio muted)" },
+      { key: "cognitive_impairment", fr: "Désorientation / cognitif", en: "Cognitive / disorientation" },
+      { key: "ortho_hypotension", fr: "Hypotension / vertige au lever", en: "Orthostatic dizziness risk" },
+      { key: "sedative_active", fr: "Traitement sédatif actif", en: "Active sedative medication" },
+      { key: "diuretic_active", fr: "Diurétique / urgence toilettes", en: "Diuretic / bathroom urgency" },
+      { key: "insulin_risk", fr: "Insuline · alerte agitation", en: "Insulin · agitation distress check" },
+      { key: "visual_impairment", fr: "Vision réduite (LED auto)", en: "Reduced vision (auto LED)" },
+    ];
+
+    function setActiveTab(tab) {
+      activeTab = tab === "config" ? "config" : "live";
+      const isLive = activeTab === "live";
+      document.getElementById("navLiveBtn").classList.toggle("active", isLive);
+      document.getElementById("navConfigBtn").classList.toggle("active", !isLive);
+      document.getElementById("navLiveBtn").setAttribute("aria-selected", String(isLive));
+      document.getElementById("navConfigBtn").setAttribute("aria-selected", String(!isLive));
+      document.getElementById("liveView").style.display = isLive ? "grid" : "none";
+      document.getElementById("configView").classList.toggle("show", !isLive);
+      if (!isLive) {
+        selectConfigPatient(activePatient?.patient_ref || cfgSelectedRef);
+      } else {
+        window.dispatchEvent(new Event("resize"));
+      }
+    }
+
+    function updateConfigI18n() {
+      const en = uiLang === "en";
+      document.getElementById("navLiveBtn").textContent = en ? "Live Monitoring" : "Suivi en direct";
+      document.getElementById("navConfigBtn").textContent = en ? "Device Setup" : "Configuration boîtier";
+      document.getElementById("cfgListTitle").textContent = en ? "30 Patients (Dataset)" : "30 patients (Dataset)";
+      document.getElementById("cfgCountLbl").textContent = en ? `${allPatients.length || 30} beds` : `${allPatients.length || 30} lits`;
+      document.getElementById("cfgSearch").placeholder = en ? "Search room, medication, note..." : "Rechercher chambre, traitement...";
+      document.getElementById("cfgCustomBadge").textContent = en ? "Customized" : "Personnalisé";
+      document.getElementById("cfgPolicyTitle").textContent = en ? "1. Bed-exit policy (radar alert rule)" : "1. Politique de lever (règle radar en chambre)";
+      document.getElementById("cfgFlagsTitle").textContent = en ? "2. Bedside response modifiers (device actions)" : "2. Modificateurs d'intervention boîtier (chambre)";
+      document.getElementById("cfgH2Title").textContent = en ? "Hendrich II Fall Risk Model (0–16 · High risk ≥ 5)" : "Score clinique Hendrich II (0–16 · haut risque ≥ 5)";
+      document.getElementById("cfgH2Sub").textContent = en
+        ? "6/8 criteria auto-filled from dataset · Male gender (+1) & Depression (+2) completable by nurse."
+        : "6/8 critères pré-remplis depuis le dataset · Sexe masculin (+1) et Dépression (+2) à compléter par l'infirmière.";
+      document.getElementById("cfgH2GugLbl").textContent = en ? "Get-Up-and-Go test (rising mobility)" : "Test Get-Up-and-Go (mobilité au lever)";
+      const gugSel = document.getElementById("cfgH2Gug");
+      gugSel.options[0].text = en ? "0 pt — Rises in single movement, no loss of balance" : "0 pt — Se lève seul sans perte d'équilibre";
+      gugSel.options[1].text = en ? "+1 pt — Pushes up, successful in 1 attempt (cane)" : "+1 pt — Pousse avec les bras, réussit en 1 essai (canne)";
+      gugSel.options[2].text = en ? "+3 pts — Multiple attempts / walker / crutches" : "+3 pts — Plusieurs essais / déambulateur / béquilles";
+      gugSel.options[3].text = en ? "+4 pts — Unable to rise without human assistance" : "+4 pts — Impossible sans aide humaine";
+      document.getElementById("cfgParamsTitle").textContent = en ? "3. Wall unit & nurse pager settings" : "3. Paramètres du boîtier & bipeur infirmier";
+      document.getElementById("cfgMobLbl").textContent = en ? "Mobility aid" : "Aide à la marche";
+      document.getElementById("cfgDwellLbl").textContent = en ? "Alert delay" : "Délai avant alerte";
+      document.getElementById("cfgSchedLbl").textContent = en ? "Monitoring window" : "Plage de surveillance";
+      document.getElementById("cfgPagerLbl").textContent = en ? "DECT Nurse Pager" : "Bipeur infirmier DECT";
+      document.getElementById("cfgResetBtn").textContent = en ? "Reset to dataset" : "Réinitialiser (dataset)";
+      document.getElementById("cfgTestSitBtn").textContent = en ? "Test sit-up live" : "Tester le redressement en direct";
+      document.getElementById("cfgSaveBtn").textContent = en ? "Save & apply" : "Enregistrer & appliquer";
+      document.getElementById("cfgSavedToast").textContent = en ? "✓ Saved to device RAM" : "✓ Enregistré en RAM";
+
+      const mobSel = document.getElementById("cfgMobilityAid");
+      mobSel.options[0].text = en ? "None" : "Aucune";
+      mobSel.options[1].text = en ? "Walker" : "Déambulateur";
+      mobSel.options[2].text = en ? "Staff assistance" : "Aide humaine";
+      mobSel.options[3].text = en ? "Crutches" : "Béquilles";
+      mobSel.options[4].text = en ? "Cane" : "Canne";
+
+      const dwellSel = document.getElementById("cfgDwell");
+      dwellSel.options[0].text = en ? "Fast (0.8 s)" : "Rapide (0,8 s)";
+      dwellSel.options[1].text = en ? "Standard (1.2 s)" : "Standard (1,2 s)";
+      dwellSel.options[2].text = en ? "Relaxed (2.2 s)" : "Tolérant (2,2 s)";
+
+      const schSel = document.getElementById("cfgSchedule");
+      schSel.options[0].text = en ? "Night only (< 10 lux)" : "Nuit uniquement (< 10 lux)";
+      schSel.options[1].text = en ? "24/7 (day & night)" : "24h/24 (jour & nuit)";
+
+      const pgSel = document.getElementById("cfgPagerMode");
+      pgSel.options[0].text = en ? "Active on alert" : "Actif sur alerte";
+      pgSel.options[1].text = en ? "Silent (log only)" : "Silencieux (journal seul)";
+
+      if (allPatients.length) {
+        renderConfigPatientList();
+        renderConfigDetail();
+      }
+    }
+
+    function initConfigView(ref) {
+      cfgSelectedRef = ref || "P017";
+      updateConfigI18n();
+      selectConfigPatient(cfgSelectedRef);
+    }
+
+    function renderConfigPatientList() {
+      const q = (document.getElementById("cfgSearch").value || "").trim().toLowerCase();
+      const box = document.getElementById("cfgPatientList");
+      const t = I18N[uiLang];
+      const filtered = allPatients.filter(p => {
+        if (!q) return true;
+        const hay = `${p.patient_ref} ${p.bed_id} ${formatRoom(p.bed_id)} ${p.sector} ${p.treatments || ""} ${p.antecedents || ""} ${p.mobility || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+      box.innerHTML = filtered.map(p => {
+        const room = formatRoom(p.bed_id);
+        const sec = (t.sectors && t.sectors[p.sector]) || p.sector;
+        const activeCls = p.patient_ref === cfgSelectedRef ? "active" : "";
+        const customHtml = p.is_customized
+          ? `<span class="cfg-custom-pill">${uiLang === "en" ? "Custom" : "Perso"}</span>`
+          : "";
+        return `
+          <button class="cfg-patient-item ${activeCls}" type="button" onclick="selectConfigPatient('${p.patient_ref}')">
+            <div class="cfg-pi-top">
+              <span>${room} · ${p.patient_ref}</span>
+              <span class="num" style="color:${p.risk_score >= 5 ? "var(--crimson)" : (p.risk_level === 2 ? "var(--amber)" : "var(--sage)")};">${p.risk_score}/16</span>
+            </div>
+            <div class="cfg-pi-sub">
+              <span>${p.age} ${uiLang === "en" ? "y/o" : "ans"} · ${sec}</span>
+              ${customHtml}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectConfigPatient(ref) {
+      const p = allPatients.find(x => x.patient_ref === ref) || allPatients[0];
+      if (!p) return;
+      cfgSelectedRef = p.patient_ref;
+      cfgDraftFlags = { ...(p.flags || {}) };
+      cfgDraftH2 = { ...((p.hendrich2 && p.hendrich2.items) || {}) };
+      renderConfigPatientList();
+      renderConfigDetail();
+    }
+
+    function computeDraftH2Score() {
+      let s = Number(cfgDraftH2.get_up_and_go || 0);
+      H2_BINARY_ITEMS.forEach(item => { if (cfgDraftH2[item.key]) s += item.pts; });
+      return s;
+    }
+
+    function toggleCfgH2(key) {
+      cfgDraftH2[key] = !cfgDraftH2[key];
+      const item = H2_BINARY_ITEMS.find(x => x.key === key);
+      if (item && item.syncFlag) cfgDraftFlags[item.syncFlag] = Boolean(cfgDraftH2[key]);
+      renderConfigDetail();
+    }
+
+    function onH2GugChange() {
+      cfgDraftH2.get_up_and_go = Number(document.getElementById("cfgH2Gug").value || 0);
+      renderConfigDetail();
+    }
+
+    function renderConfigDetail() {
+      const p = allPatients.find(x => x.patient_ref === cfgSelectedRef);
+      if (!p) return;
+      const en = uiLang === "en";
+      const t = I18N[uiLang];
+      const room = formatRoom(p.bed_id);
+      const sec = (t.sectors && t.sectors[p.sector]) || p.sector;
+
+      document.getElementById("cfgPatientTitle").textContent = `${room} · ${p.patient_ref}`;
+      document.getElementById("cfgPatientMeta").textContent = en
+        ? `${p.age} y/o · ${p.weight_kg || "—"} kg · ${sec} · Stay: ${p.stay_days} d`
+        : `${p.age} ans · ${p.weight_kg || "—"} kg · ${sec} · Séjour : ${p.stay_days} j`;
+      document.getElementById("cfgCustomBadge").style.display = p.is_customized ? "inline-flex" : "none";
+
+      const h2Score = computeDraftH2Score();
+      const h2High = h2Score >= 5;
+      const rb = document.getElementById("cfgRiskBadge");
+      rb.className = `lvl-badge num ${h2High ? "CRITICAL_RED" : (p.risk_level >= 2 ? "PRE_ALERT_ORANGE" : "NONE")}`;
+      rb.textContent = h2High
+        ? `Hendrich II · ${h2Score} / 16 (${en ? "High ≥ 5" : "Haut ≥ 5"})`
+        : `Hendrich II · ${h2Score} / 16`;
+
+      const h2Badge = document.getElementById("cfgH2LiveBadge");
+      h2Badge.className = `lvl-badge num ${h2High ? "CRITICAL_RED" : (h2Score >= 3 ? "PRE_ALERT_ORANGE" : "NONE")}`;
+      h2Badge.textContent = h2High
+        ? `${h2Score} / 16 · ${en ? "High risk ≥ 5" : "Haut risque ≥ 5"}`
+        : `${h2Score} / 16 · ${en ? (h2Score >= 2 ? "Moderate" : "Low risk") : (h2Score >= 2 ? "Modéré" : "Faible risque")}`;
+
+      document.getElementById("cfgH2Grid").innerHTML = H2_BINARY_ITEMS.map(item => {
+        const on = Boolean(cfgDraftH2[item.key]);
+        return `
+          <button class="flag-toggle ${on ? "on" : ""}" type="button" onclick="toggleCfgH2('${item.key}')">
+            <span class="ft-dot"></span>
+            <span>${item[uiLang]}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("cfgH2Gug").value = String(cfgDraftH2.get_up_and_go ?? 0);
+
+      const recItems = [
+        [en ? "Admission reason" : "Motif d'hospitalisation", p.reason || "—"],
+        [en ? "Mobility" : "Mobilité", p.mobility || "—"],
+        [en ? "Treatments" : "Traitements actifs", p.treatments || "—"],
+        [en ? "Antecedents" : "Antécédents", p.antecedents || "—"],
+        [en ? "Fall history" : "Historique chutes", p.medical_history || "—"],
+        [en ? "Caregiver note" : "Note soignant", p.caregiver_note || "—"],
+      ];
+      document.getElementById("cfgRecordGrid").innerHTML = recItems.map(([k, v]) =>
+        `<div class="cfg-rec-item"><strong>${k}</strong><span>${v}</span></div>`
+      ).join("");
+
+      const curPolicy = cfgDraftFlags.exit_policy || (p.risk_level <= 1 ? "fall_only" : "bed_edge");
+      document.getElementById("cfgPolicyGrid").innerHTML = CFG_POLICIES.map(pol => `
+        <button class="policy-card ${curPolicy === pol.id ? "active" : ""} ${pol.strict ? "is-strict" : ""}" type="button" onclick="setCfgPolicy('${pol.id}')">
+          <div class="policy-card-head">
+            <span>${pol.title[uiLang]}</span>
+            <span class="lvl-badge ${pol.strict && curPolicy === pol.id ? "PRE_ALERT_ORANGE" : "NONE"}">${pol.badge[uiLang]}</span>
+          </div>
+          <p>${pol.desc[uiLang]}</p>
+        </button>
+      `).join("");
+
+      document.getElementById("cfgFlagGrid").innerHTML = CFG_FLAGS.map(fl => {
+        const on = Boolean(cfgDraftFlags[fl.key]);
+        return `
+          <button class="flag-toggle ${on ? "on" : ""} ${fl.deaf ? "is-deaf" : ""}" type="button" onclick="toggleCfgFlag('${fl.key}')">
+            <span class="ft-dot"></span>
+            <span>${fl[uiLang]}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("cfgMobilityAid").value = cfgDraftFlags.mobility_aid || "";
+      const dwellVal = Number(cfgDraftFlags.alert_dwell_sec ?? 1.2);
+      document.getElementById("cfgDwell").value = dwellVal <= 0.9 ? "0.75" : (dwellVal >= 1.8 ? "2.2" : "1.2");
+      document.getElementById("cfgSchedule").value = cfgDraftFlags.monitor_day_and_night ? "24h" : "night";
+      document.getElementById("cfgPagerMode").value = cfgDraftFlags.pager_enabled === false ? "off" : "on";
+      updateConfigPreview();
+    }
+
+    function setCfgPolicy(policyId) {
+      cfgDraftFlags.exit_policy = policyId;
+      if (policyId === "strict_bed_rest") {
+        cfgDraftFlags.alert_dwell_sec = 0.75;
+        cfgDraftFlags.monitor_day_and_night = true;
+      }
+      renderConfigDetail();
+    }
+
+    function toggleCfgFlag(key) {
+      cfgDraftFlags[key] = !cfgDraftFlags[key];
+      renderConfigDetail();
+    }
+
+    function collectCfgFlags() {
+      const aid = document.getElementById("cfgMobilityAid").value || null;
+      return {
+        ...cfgDraftFlags,
+        mobility_aid: aid,
+        alert_dwell_sec: Number(document.getElementById("cfgDwell").value || 1.2),
+        monitor_day_and_night: document.getElementById("cfgSchedule").value === "24h",
+        pager_enabled: document.getElementById("cfgPagerMode").value !== "off",
+      };
+    }
+
+    function updateConfigPreview() {
+      const f = collectCfgFlags();
+      const en = uiLang === "en";
+      const polObj = CFG_POLICIES.find(x => x.id === f.exit_policy) || CFG_POLICIES[1];
+      const pagerTxt = f.pager_enabled ? (en ? "DECT pager ON" : "Bipeur DECT actif") : (en ? "Pager silent" : "Bipeur silencieux");
+      const deafTxt = f.hearing_impaired ? (en ? " · Audio muted (Deaf)" : " · Audio coupé (Sourd)") : "";
+      document.getElementById("cfgLiveSummary").innerHTML = en
+        ? `Active rule: <strong>${polObj.title.en}</strong> · ${f.alert_dwell_sec}s · ${pagerTxt}${deafTxt}`
+        : `Règle active : <strong>${polObj.title.fr}</strong> · ${String(f.alert_dwell_sec).replace(".", ",")} s · ${pagerTxt}${deafTxt}`;
+    }
+
+    async function savePatientConfig(switchToLive = false) {
+      const flags = collectCfgFlags();
+      const res = await fetch(`/api/patients/${cfgSelectedRef}/config`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ flags, hendrich2_items: cfgDraftH2, lang: audioLang, select: true }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.patient) {
+        const idx = allPatients.findIndex(x => x.patient_ref === data.patient.patient_ref);
+        if (idx >= 0) allPatients[idx] = data.patient;
+        renderPatientFlags(data.patient);
+        renderPatientSelect();
+        document.getElementById("patientSelect").value = data.patient.patient_ref;
+        cfgDraftFlags = { ...(data.patient.flags || {}) };
+        cfgDraftH2 = { ...((data.patient.hendrich2 && data.patient.hendrich2.items) || {}) };
+        renderConfigPatientList();
+        renderConfigDetail();
+      }
+      const toast = document.getElementById("cfgSavedToast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+      if (switchToLive) setActiveTab("live");
+    }
+
+    async function saveAndTestSitUp() {
+      await savePatientConfig(true);
+      await onLuxChange(2.0);
+      await playScenario("03_nocturnal_pre_exit", 0.8);
+    }
+
+    async function resetPatientConfig() {
+      const res = await fetch(`/api/patients/${cfgSelectedRef}/reset-config`, { method: "POST" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.patient) {
+        const idx = allPatients.findIndex(x => x.patient_ref === data.patient.patient_ref);
+        if (idx >= 0) allPatients[idx] = data.patient;
+        if (activePatient?.patient_ref === data.patient.patient_ref) renderPatientFlags(data.patient);
+        cfgDraftFlags = { ...(data.patient.flags || {}) };
+        cfgDraftH2 = { ...((data.patient.hendrich2 && data.patient.hendrich2.items) || {}) };
+        renderConfigPatientList();
+        renderConfigDetail();
+      }
+    }
+
+    initData();
+
+    async function onSelectPatient() {
+      const pid = document.getElementById("patientSelect").value || activePatient?.patient_ref || "P017";
+      const civ = document.getElementById("civSelect").value || null;
+      await fetch(`/api/patients/${pid}/select`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: audioLang, civility: civ })
+      });
+    }
+
+    let luxTimer = null;
+    function onLuxChange(val) {
+      const v = Number(val);
+      currentLux = v;
+      room3d.updateState({ lux: v });
+      document.getElementById("luxVal").textContent = `${v.toFixed(1)} lux`;
+      document.getElementById("roomStage").classList.toggle("is-dusk", v < 10.0);
+      updateEnvLabel(v, currentLedState);
+      clearTimeout(luxTimer);
+      luxTimer = setTimeout(() => {
+        fetch("/api/lux", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ambient_lux: v })
+        });
+      }, 80);
+    }
+
+    async function playScenario(name, speed = 0.8) {
+      heightHistory = []; lastPlayedKey = ""; lastPagedEventSig = ""; stopHumanAudio();
+      const effSpeed = demoStepMode ? 0.8 : 0.55;
+      lastDemoRun = { pid: null, scenario: name, speed: effSpeed, lux: currentLux };
+      await fetch(`/api/scenarios/${name}/play?speed=${effSpeed}&step_mode=${demoStepMode}`, { method: "POST" });
+    }
+    async function playScenarioAndClose(name, speed = 0.8) {
+      closeDrawer();
+      await playScenario(name, speed);
+    }
+    async function runPreset(pid, scenario, speed, lux) {
+      document.getElementById("patientSelect").value = pid;
+      await onSelectPatient();
+      await onLuxChange(lux);
+      closeDrawer();
+      heightHistory = []; lastPlayedKey = ""; lastPagedEventSig = ""; stopHumanAudio();
+      const effSpeed = demoStepMode ? 0.8 : 0.55;
+      lastDemoRun = { pid, scenario, speed: effSpeed, lux };
+      await fetch(`/api/scenarios/${scenario}/play?speed=${effSpeed}&step_mode=${demoStepMode}`, { method: "POST" });
+    }
+
+    async function resetAll() { stopHumanAudio(); await fetch("/api/reset", { method: "POST" }); closeDrawer(); }
+    async function toggleCarePause() {
+      if (isCarePaused) {
+        await fetch("/api/resume-care", { method: "POST" });
+      } else {
+        await fetch("/api/pause-care", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ duration_sec: 600 }) });
+      }
+    }
+    async function ackAlert() { await fetch("/api/acknowledge", { method: "POST" }); }
+    function openClinicalReport() {
+      window.open(`/api/report?lang=${uiLang}`, "_blank", "noopener");
+    }
+    async function simulateTilt() {
+      const nextDeg = isBoxTilted ? 0.0 : 14.5;
+      await fetch("/api/imu-tilt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tilt_deg: nextDeg, heartbeat_ok: true })
+      });
+    }
+    async function sendTriage(conscious, pain, priority) {
+      await fetch("/api/voice-triage", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conscious, pain_reported: pain, priority })
+      });
+    }
+
+    function startLiveMicTriage() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById("micTranscript");
+      if (!SR) {
+        out.textContent = uiLang === "en"
+          ? "Browser speech recognition unavailable — use the quick answers above."
+          : "Micro navigateur indisponible : utilisez les réponses ci-dessus.";
+        return;
+      }
+      const rec = new SR();
+      rec.lang = audioLang === "en" ? "en-US" : (audioLang === "es" ? "es-ES" : (audioLang === "ar" ? "ar-SA" : "fr-FR"));
+      rec.interimResults = false;
+      out.textContent = uiLang === "en"
+        ? "Local listening active (e.g. \"My hip hurts\")..."
+        : "Écoute locale active (ex. « J'ai mal à la hanche »)...";
+      rec.onresult = async (ev) => {
+        const text = ev.results[0][0].transcript;
+        const low = text.toLowerCase();
+        let pain = null;
+        if (low.includes("hanche") || low.includes("hip")) pain = uiLang === "en" ? "hip" : "hanche";
+        else if (low.includes("tête") || low.includes("head")) pain = uiLang === "en" ? "head" : "tête";
+        else if (low.includes("dos") || low.includes("back")) pain = uiLang === "en" ? "back" : "dos";
+        else if (low.includes("genou") || low.includes("knee")) pain = uiLang === "en" ? "knee" : "genou";
+        else if (low.includes("mal") || low.includes("douleur") || low.includes("pain") || low.includes("hurt")) pain = uiLang === "en" ? "reported pain" : "douleur signalée";
+        const prio = (pain === "tête" || pain === "head") ? "CRITICAL" : (pain ? "HIGH" : "MEDIUM");
+        out.textContent = uiLang === "en" ? `Parsed & purged (0 B): "${text}"` : `Analysé puis purgé (0 O) : « ${text} »`;
+        await sendTriage(true, pain, prio);
+      };
+      rec.onerror = () => {
+        out.textContent = uiLang === "en"
+          ? "Microphone stopped — use the quick answers above."
+          : "Micro interrompu : utilisez les réponses ci-dessus.";
+      };
+      rec.start();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Guardian 60 GHz — Boîtier Patient & Espace Infirmier",
+  "short_name": "Guardian 60 GHz",
+  "description": "Prévention active des chutes 100 % Edge sans caméra — interface boîtier patient et configuration infirmière Hendrich II.",
+  "start_url": "/boitier",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#1C242B",
+  "theme_color": "#1C242B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "device_id": "radar_ch204",
+  "sensor_height_m": 1.25,
+  "sensor_pitch_deg": 10.0,
+  "fov_h_deg": 68.0,
+  "camera_index": 1,
+  "rotate_deg": 0,
+  "target_hz": 8.0,
+  "bed_zone": {
+    "x_min": -0.65,
+    "x_max": 0.65,
+    "y_min": 1.20,
+    "y_max": 2.60,
+    "mattress_height_m": 0.55
+  },
+  "default_profile": {
+    "bed_id": "204",
+    "risk_level": 3,
+    "night_window": "22:00-06:00",
+    "lang": "en"
+  }
+}

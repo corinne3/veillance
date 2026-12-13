@@ -1,0 +1,48 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_multilingual_v2",
+  "offline_ready": true,
+  "fade_in_ms": 700,
+  "languages": {
+    "fr": {
+      "label_fr": "Français",
+      "label_en": "French",
+      "voices": {
+        "female": { "name": "Lise", "style": "Douce et apaisante", "elevenlabs_id": "7x2P2Crmy57OJnJszZPd" },
+        "male": { "name": "Aymeric", "style": "Calme et posé", "elevenlabs_id": "BKsGET7reDvc694PhaTU" }
+      }
+    },
+    "en": {
+      "label_fr": "Anglais",
+      "label_en": "English",
+      "voices": {
+        "female": { "name": "Melanie", "style": "Warm & soothing", "elevenlabs_id": "D0obDczYiGCSgZpNN4XU" },
+        "male": { "name": "Jerry", "style": "Calm bedside tone", "elevenlabs_id": "5pDg40WMvLfzM02bSvAJ" }
+      }
+    },
+    "es": {
+      "label_fr": "Espagnol",
+      "label_en": "Spanish",
+      "voices": {
+        "female": { "name": "Daniela", "style": "Cálida y clara", "elevenlabs_id": "2aDqA8lxxUgkAZpuP7vg" },
+        "male": { "name": "Fernando", "style": "Cálida y pausada", "elevenlabs_id": "PXBW3YU9B6lYVey1bclZ" }
+      }
+    },
+    "ar": {
+      "label_fr": "Arabe",
+      "label_en": "Arabic",
+      "voices": {
+        "female": { "name": "Leen", "style": "Douce (arabe standard)", "elevenlabs_id": "AHbaqQt1RVWdzjGu18Q4" },
+        "male": { "name": "Mohsen", "style": "Posée (arabe standard)", "elevenlabs_id": "OviI1qA8L4yZFsgWYXfC" }
+      }
+    }
+  },
+  "clips": [
+    "VOICE_REORIENT_CALM",
+    "VOICE_ORTHO_SLOW",
+    "VOICE_SEDATIVE_WAIT",
+    "VOICE_URGENCY_TOILET",
+    "VOICE_MOBILITY_AID",
+    "VOICE_CHECK_DISTRESS"
+  ]
+}

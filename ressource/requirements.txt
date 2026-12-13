@@ -1,0 +1,10 @@
+numpy
+opencv-contrib-python
+mediapipe
+huggingface-hub
+scikit-learn
+joblib
+fastapi
+uvicorn
+websockets
+httpx
